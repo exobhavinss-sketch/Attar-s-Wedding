@@ -1,6 +1,18 @@
-# Attar's Wedding — Khatija & Md Gaus
+<p align="center">
+  <img src="./favicon-512.png" alt="KM Monogram Logo" width="112" />
+</p>
 
-Digital wedding invitation and RSVP web application for the wedding of **Khatija & Md Gaus** (monogram: **KM**), scheduled for **Monday, 25 January 2027**.
+<h1 align="center">Attar's Wedding — Khatija &amp; Md Gaus</h1>
+
+<p align="center">
+  Digital wedding invitation and RSVP web application for the wedding of <strong>Khatija &amp; Md Gaus</strong> (monogram: <strong>KM</strong>), scheduled for <strong>Monday, 25 January 2027</strong>.
+</p>
+
+![Khatija & Md Gaus Wedding Banner](./banner-1920x640.png)
+
+### Social Share Preview
+
+![Khatija & Md Gaus Wedding Share Preview](./share-image-1200x630.png)
 
 > **Current Status:** This repository is currently a freshly bootstrapped Next.js 16 + Supabase local development starter (`app/page.tsx` and `app/layout.tsx` still contain the default `create-next-app` template). The wedding event details, schedule, dress code, and RSVP flow are documented in the two reference PDFs included in the project root.
 
