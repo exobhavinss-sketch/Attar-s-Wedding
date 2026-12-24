@@ -85,7 +85,7 @@ export function CountdownTimer() {
           ))}
         </div>
 
-        <p className="mt-7 font-serif italic text-sm sm:text-base text-stone">
+        <p className="mt-9 sm:mt-10 font-serif italic text-[18px] sm:text-[21px] leading-relaxed text-gold-light/90">
           until the Wedding, on Monday, 25 January
         </p>
       </motion.div>
