@@ -1,67 +1,105 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Loader2, MessageCircle, Minus, Plus } from "lucide-react";
 import { FloralDivider } from "@/components/ornaments/FloralDivider";
-import { WEDDING_FUNCTIONS } from "@/lib/wedding-data";
-import { buildWhatsAppUrl, RsvpCounts } from "@/lib/whatsapp";
+import { IslamicStarPattern } from "@/components/ornaments/IslamicStarPattern";
+import {
+  AttendanceStatus,
+  buildWhatsAppUrl,
+  RsvpWhatsAppDetails,
+} from "@/lib/whatsapp";
 
-const INITIAL_COUNTS: RsvpCounts = {
-  haldi: 1,
-  mehendi: 1,
-  sangeet: 1,
-  wedding: 1,
-  reception: 1,
-};
+interface FieldErrors {
+  guestName?: string;
+  whatsappNumber?: string;
+  attendanceStatus?: string;
+  guestCount?: string;
+  message?: string;
+}
 
 export function RsvpForm() {
   const [guestName, setGuestName] = useState("");
-  const [counts, setCounts] = useState<RsvpCounts>(INITIAL_COUNTS);
+  const [whatsappNumber, setWhatsappNumber] = useState("");
+  const [attendanceStatus, setAttendanceStatus] = useState<AttendanceStatus | null>(null);
+  const [guestCount, setGuestCount] = useState<number>(1);
+  const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [whatsappFallbackUrl, setWhatsappFallbackUrl] = useState<string | null>(null);
-  const [submittedName, setSubmittedName] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [savedDetails, setSavedDetails] = useState<RsvpWhatsAppDetails | null>(null);
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
   const startedAtRef = useRef<number>(0);
 
   useEffect(() => {
     startedAtRef.current = Date.now();
   }, []);
 
-  const updateCount = (fnId: keyof RsvpCounts, delta: number) => {
-    setCounts((prev) => {
-      const next = Math.max(0, Math.min(20, prev[fnId] + delta));
-      return { ...prev, [fnId]: next };
-    });
-    if (errorMessage) setErrorMessage(null);
+  const validate = (): FieldErrors => {
+    const errors: FieldErrors = {};
+    const trimmedName = guestName.trim();
+    if (trimmedName.length < 2 || trimmedName.length > 100) {
+      errors.guestName = "Please enter your full name (2–100 characters).";
+    } else if (/https?:\/\/|<[^>]+>/i.test(trimmedName)) {
+      errors.guestName = "Name contains invalid characters.";
+    }
+
+    const trimmedPhone = whatsappNumber.trim();
+    const phoneDigits = trimmedPhone.replace(/\D/g, "");
+    if (!/^[+\d\s()-]{7,24}$/.test(trimmedPhone) || phoneDigits.length < 10 || phoneDigits.length > 15) {
+      errors.whatsappNumber = "Please enter a valid WhatsApp number (10–15 digits).";
+    }
+
+    if (!attendanceStatus) {
+      errors.attendanceStatus = "Please select your attendance response.";
+    }
+
+    if (attendanceStatus === "accept") {
+      if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > 20) {
+        errors.guestCount = "Please enter a valid guest count (1–20).";
+      }
+    }
+
+    if (message.trim().length > 500) {
+      errors.message = "Message must be 500 characters or fewer.";
+    }
+
+    return errors;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setErrorMessage(null);
-    setWhatsappFallbackUrl(null);
+    if (isSubmitting) return;
 
-    const trimmedName = guestName.trim();
-    if (trimmedName.length < 2) {
-      setErrorMessage("Please enter your name so we know who is joining us.");
+    setServerError(null);
+    setSavedDetails(null);
+    setWhatsappUrl(null);
+
+    const errors = validate();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
       return;
     }
 
-    const totalGuests = Object.values(counts).reduce((sum, n) => sum + n, 0);
-    if (totalGuests < 1) {
-      setErrorMessage("Please select at least 1 guest for at least one function.");
-      return;
-    }
-
+    setFieldErrors({});
     setIsSubmitting(true);
+
+    const payloadDetails: RsvpWhatsAppDetails = {
+      guestName: guestName.trim(),
+      whatsappNumber: whatsappNumber.trim(),
+      attendanceStatus: attendanceStatus!,
+      guestCount: attendanceStatus === "accept" ? guestCount : 0,
+      message: message.trim() || undefined,
+    };
+
     try {
       const res = await fetch("/api/rsvp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          guestName: trimmedName,
-          counts,
+          ...payloadDetails,
           website: honeypot,
           startedAt: startedAtRef.current,
         }),
@@ -74,18 +112,16 @@ export function RsvpForm() {
       };
 
       if (!res.ok || !data.ok) {
-        setErrorMessage(data.error ?? "Unable to save RSVP. Please try again.");
+        setServerError(data.error ?? "Unable to save RSVP. Please try again.");
         return;
       }
 
       const recipient = data.whatsappNumber ?? "919XXXXXXXXX";
-      const waUrl = buildWhatsAppUrl(recipient, trimmedName, counts);
-      setSubmittedName(trimmedName);
-      setWhatsappFallbackUrl(waUrl);
-
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+      const url = buildWhatsAppUrl(recipient, payloadDetails);
+      setSavedDetails(payloadDetails);
+      setWhatsappUrl(url);
     } catch {
-      setErrorMessage("Network error while saving your RSVP. Please try again.");
+      setServerError("Network error while saving your RSVP. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -102,16 +138,23 @@ export function RsvpForm() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.8 }}
-        className="mx-auto max-w-[440px]"
+        className="mx-auto max-w-[480px]"
       >
-        <div className="text-center mb-10">
+        <div className="text-center mb-9">
           <h2 className="font-script text-4xl sm:text-5xl text-gold-gradient">
-            Will you join us?
+            Kindly Respond
           </h2>
           <FloralDivider />
+          <p className="mt-3 font-serif italic text-sm sm:text-base text-ink-muted">
+            We would be honoured to know if you can join us in celebrating this blessed union.
+          </p>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="space-y-6">
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className="relative space-y-5 rounded-2xl border border-[rgba(140,115,83,0.3)] bg-cream p-6 sm:p-8 shadow-[0_12px_32px_rgba(73,59,46,0.08)]"
+        >
           <input
             type="text"
             name="website"
@@ -123,104 +166,230 @@ export function RsvpForm() {
             className="hidden"
           />
 
+          {/* 1. Full Name */}
           <div>
             <label
-              htmlFor="guest-name"
-              className="block font-sans text-[11px] uppercase tracking-[0.22em] text-ink-muted font-medium mb-2.5"
+              htmlFor="rsvp-full-name"
+              className="block font-sans text-[11px] uppercase tracking-[0.2em] text-ink-muted font-semibold mb-2"
             >
-              Your Name
+              Full Name <span className="text-bronze">*</span>
             </label>
             <input
-              id="guest-name"
+              id="rsvp-full-name"
               type="text"
               required
               maxLength={100}
               value={guestName}
               onChange={(e) => {
                 setGuestName(e.target.value);
-                if (errorMessage) setErrorMessage(null);
+                if (fieldErrors.guestName) setFieldErrors((p) => ({ ...p, guestName: undefined }));
               }}
-              placeholder="e.g. Shreya Sharma"
-              className="w-full rounded-xl border border-[rgba(140,115,83,0.35)] bg-cream px-4 py-3.5 font-serif text-base text-ink placeholder:text-ink-muted/60 focus:border-bronze focus:outline-none focus:ring-1 focus:ring-gold/60 transition-colors"
+              placeholder="e.g. Ayesha Khan"
+              className="w-full rounded-xl border border-[rgba(140,115,83,0.35)] bg-soft-ivory px-4 py-3 font-serif text-base text-ink placeholder:text-ink-muted/60 focus:border-bronze focus:outline-none focus:ring-1 focus:ring-gold/60 transition-colors"
             />
+            {fieldErrors.guestName && (
+              <p className="mt-1.5 font-sans text-xs text-red-800" role="alert">
+                {fieldErrors.guestName}
+              </p>
+            )}
           </div>
 
-          <div className="divide-y divide-[rgba(140,115,83,0.22)] border-t border-b border-[rgba(140,115,83,0.22)]">
-            {WEDDING_FUNCTIONS.map((fn) => {
-              const value = counts[fn.id];
-              return (
-                <div
-                  key={fn.id}
-                  className="flex items-center justify-between gap-4 py-3.5"
-                >
-                  <div>
-                    <p className="font-serif text-lg font-medium text-ink">
-                      {fn.name}
-                    </p>
-                    <p className="font-sans text-[11px] text-ink-muted">
-                      {fn.shortDate}
-                    </p>
-                  </div>
+          {/* 2. WhatsApp Number */}
+          <div>
+            <label
+              htmlFor="rsvp-whatsapp"
+              className="block font-sans text-[11px] uppercase tracking-[0.2em] text-ink-muted font-semibold mb-2"
+            >
+              WhatsApp Number <span className="text-bronze">*</span>
+            </label>
+            <input
+              id="rsvp-whatsapp"
+              type="tel"
+              required
+              maxLength={24}
+              value={whatsappNumber}
+              onChange={(e) => {
+                setWhatsappNumber(e.target.value);
+                if (fieldErrors.whatsappNumber) {
+                  setFieldErrors((p) => ({ ...p, whatsappNumber: undefined }));
+                }
+              }}
+              placeholder="e.g. +91 98765 43210"
+              className="w-full rounded-xl border border-[rgba(140,115,83,0.35)] bg-soft-ivory px-4 py-3 font-serif text-base text-ink placeholder:text-ink-muted/60 focus:border-bronze focus:outline-none focus:ring-1 focus:ring-gold/60 transition-colors"
+            />
+            {fieldErrors.whatsappNumber && (
+              <p className="mt-1.5 font-sans text-xs text-red-800" role="alert">
+                {fieldErrors.whatsappNumber}
+              </p>
+            )}
+          </div>
 
-                  <div className="flex items-center gap-3.5">
+          {/* 3. Attendance Status */}
+          <div>
+            <span className="block font-sans text-[11px] uppercase tracking-[0.2em] text-ink-muted font-semibold mb-2.5">
+              Attendance Status <span className="text-bronze">*</span>
+            </span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Attendance Status">
+              {(
+                [
+                  { id: "accept", label: "Joyfully Accept" },
+                  { id: "decline", label: "Regretfully Decline" },
+                ] as const
+              ).map((opt) => {
+                const selected = attendanceStatus === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => {
+                      setAttendanceStatus(opt.id);
+                      if (fieldErrors.attendanceStatus || fieldErrors.guestCount) {
+                        setFieldErrors((p) => ({
+                          ...p,
+                          attendanceStatus: undefined,
+                          guestCount: undefined,
+                        }));
+                      }
+                    }}
+                    className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 font-serif text-base transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze ${
+                      selected
+                        ? "border-bronze bg-champagne text-ink font-semibold shadow-sm"
+                        : "border-[rgba(140,115,83,0.32)] bg-soft-ivory text-ink-muted hover:border-gold"
+                    }`}
+                  >
+                    <IslamicStarPattern size={13} className={selected ? "opacity-100" : "opacity-45"} />
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+            {fieldErrors.attendanceStatus && (
+              <p className="mt-1.5 font-sans text-xs text-red-800" role="alert">
+                {fieldErrors.attendanceStatus}
+              </p>
+            )}
+          </div>
+
+          {/* 4. Conditional Number of Guests */}
+          <AnimatePresence initial={false}>
+            {attendanceStatus === "accept" && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.25 }}
+                className="overflow-hidden"
+              >
+                <div className="pt-1">
+                  <label
+                    htmlFor="rsvp-guest-count"
+                    className="block font-sans text-[11px] uppercase tracking-[0.2em] text-ink-muted font-semibold mb-2"
+                  >
+                    Number of Guests <span className="text-bronze">*</span>
+                  </label>
+                  <div className="flex items-center justify-between rounded-xl border border-[rgba(140,115,83,0.35)] bg-soft-ivory px-4 py-2.5">
                     <button
                       type="button"
-                      onClick={() => updateCount(fn.id, -1)}
-                      disabled={value <= 0 || isSubmitting}
-                      aria-label={`Decrease guests for ${fn.name}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(140,115,83,0.4)] bg-champagne text-ink hover:bg-gold/30 hover:border-bronze disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+                      onClick={() => setGuestCount((c) => Math.max(1, c - 1))}
+                      disabled={guestCount <= 1 || isSubmitting}
+                      aria-label="Decrease number of guests"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(140,115,83,0.4)] bg-champagne text-ink hover:bg-gold/30 disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
 
-                    <span
-                      className="w-5 text-center font-serif text-lg font-semibold tabular-nums text-ink"
-                      aria-live="polite"
-                    >
-                      {value}
-                    </span>
+                    <input
+                      id="rsvp-guest-count"
+                      type="number"
+                      min={1}
+                      max={20}
+                      value={guestCount}
+                      onChange={(e) => {
+                        const val = parseInt(e.target.value, 10);
+                        setGuestCount(Number.isNaN(val) ? 0 : val);
+                        if (fieldErrors.guestCount) {
+                          setFieldErrors((p) => ({ ...p, guestCount: undefined }));
+                        }
+                      }}
+                      className="w-16 bg-transparent text-center font-serif text-xl font-semibold text-ink focus:outline-none tabular-nums"
+                    />
 
                     <button
                       type="button"
-                      onClick={() => updateCount(fn.id, 1)}
-                      disabled={value >= 20 || isSubmitting}
-                      aria-label={`Increase guests for ${fn.name}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(140,115,83,0.4)] bg-champagne text-ink hover:bg-gold/30 hover:border-bronze disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+                      onClick={() => setGuestCount((c) => Math.min(20, c + 1))}
+                      disabled={guestCount >= 20 || isSubmitting}
+                      aria-label="Increase number of guests"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(140,115,83,0.4)] bg-champagne text-ink hover:bg-gold/30 disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
                     >
                       <Plus className="h-3.5 w-3.5" />
                     </button>
                   </div>
+                  {fieldErrors.guestCount && (
+                    <p className="mt-1.5 font-sans text-xs text-red-800" role="alert">
+                      {fieldErrors.guestCount}
+                    </p>
+                  )}
                 </div>
-              );
-            })}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* 5. Additional Message (Optional) */}
+          <div>
+            <label
+              htmlFor="rsvp-message"
+              className="block font-sans text-[11px] uppercase tracking-[0.2em] text-ink-muted font-semibold mb-2"
+            >
+              Additional Message <span className="font-normal normal-case">(Optional)</span>
+            </label>
+            <textarea
+              id="rsvp-message"
+              rows={3}
+              maxLength={500}
+              value={message}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                if (fieldErrors.message) setFieldErrors((p) => ({ ...p, message: undefined }));
+              }}
+              placeholder="Any blessings, dietary notes, or arrival details..."
+              className="w-full rounded-xl border border-[rgba(140,115,83,0.35)] bg-soft-ivory px-4 py-3 font-serif text-base text-ink placeholder:text-ink-muted/60 focus:border-bronze focus:outline-none focus:ring-1 focus:ring-gold/60 transition-colors resize-none"
+            />
+            {fieldErrors.message && (
+              <p className="mt-1.5 font-sans text-xs text-red-800" role="alert">
+                {fieldErrors.message}
+              </p>
+            )}
           </div>
 
-          {errorMessage && (
+          {serverError && (
             <div
               role="alert"
-              className="rounded-xl border border-red-800/30 bg-red-100/80 px-4 py-3 font-serif text-sm text-red-900 text-center"
+              className="rounded-xl border border-red-800/30 bg-red-100/85 px-4 py-3 font-serif text-sm text-red-900 text-center"
             >
-              {errorMessage}
+              {serverError}
             </div>
           )}
 
-          {submittedName && whatsappFallbackUrl && (
+          {savedDetails && whatsappUrl && (
             <div
               role="status"
-              className="rounded-xl border border-[rgba(140,115,83,0.4)] bg-cream px-4 py-3.5 text-center space-y-2 shadow-sm"
+              className="rounded-xl border border-[rgba(140,115,83,0.45)] bg-soft-ivory px-4 py-4 text-center space-y-3 shadow-sm"
             >
               <p className="inline-flex items-center justify-center gap-2 font-serif text-sm sm:text-base font-medium text-ink">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-bronze" />
-                Thank you, {submittedName}! Your RSVP has been recorded.
+                Thank you, {savedDetails.guestName}! Your RSVP has been saved.
               </p>
               <div>
                 <a
-                  href={whatsappFallbackUrl}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-serif text-xs sm:text-sm text-bronze underline decoration-gold underline-offset-4 hover:text-ink"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[rgba(140,115,83,0.45)] bg-champagne px-5 py-2 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ink hover:bg-gold/30 transition-colors"
                 >
-                  Tap here if WhatsApp didn&apos;t open automatically
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Confirm on WhatsApp
                 </a>
               </div>
             </div>
@@ -238,17 +407,9 @@ export function RsvpForm() {
                   Saving RSVP...
                 </>
               ) : (
-                <>
-                  <MessageCircle className="h-4 w-4" />
-                  Send on WhatsApp
-                </>
+                "Submit RSVP"
               )}
             </button>
-
-            <p className="mt-4 max-w-[280px] text-center font-serif italic text-xs sm:text-sm text-ink-muted leading-relaxed">
-              This opens WhatsApp with your reply written out. Nothing is sent
-              until you press send.
-            </p>
           </div>
         </form>
       </motion.div>
