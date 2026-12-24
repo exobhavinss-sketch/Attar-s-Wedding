@@ -5,7 +5,7 @@
 <h1 align="center">Attar's Wedding — Khatija &amp; Md Gaus</h1>
 
 <p align="center">
-  Digital wedding invitation and RSVP web application for the wedding of <strong>Khatija &amp; Md Gaus</strong> (monogram: <strong>KM</strong>), scheduled for <strong>Monday, 25 January 2027</strong>.
+  Luxury, cinematic digital wedding invitation and RSVP web application for <strong>Khatija &amp; Md Gaus</strong> (monogram: <strong>KM</strong>), celebrating <strong>23–26 January 2027</strong>.
 </p>
 
 ![Khatija & Md Gaus Wedding Banner](./banner-1920x640.png)
@@ -14,53 +14,39 @@
 
 ![Khatija & Md Gaus Wedding Share Preview](./share-image-1200x630.png)
 
-> **Current Status:** This repository is currently a freshly bootstrapped Next.js 16 + Supabase local development starter (`app/page.tsx` and `app/layout.tsx` still contain the default `create-next-app` template). The wedding event details, schedule, dress code, and RSVP flow are documented in the two reference PDFs included in the project root.
+---
+
+## Features
+
+- **Cinematic Opening:** Full-screen carved dark Mughal arch with a brass diya on a marble ledge. Tapping ignites a multi-layered SVG teardrop oil-lamp flame, illuminates the arch in warm candlelight, and reveals *"Welcome to the wedding of Khatija & Md Gaus"*.
+- **Interactive Scratch-to-Reveal Date:** Three HTML5 `<canvas>` antique-gold foil cards (`DAY` → `25`, `MONTH` → `January`, `YEAR` → `2027`) with tap-to-reveal accessibility and `.ics` calendar export.
+- **Mughal-Framed Invitation:** Pointed double-line Mughal arch frame with the circular `KM` monogram seal and formal wedding invitation.
+- **Celebrations Timeline:** Alternating 5-event timeline with custom Mughal-arch ceremony illustrations, Hindi subtitles, and individual `.ics` calendar downloads for every function.
+- **Live Wedding Countdown:** Animated `Days : Hours : Minutes : Seconds` countdown to `25 January 2027, 7:00 PM IST`.
+- **Dress Code Guide:** Editorial guest attire illustration and colour palette swatches for each celebration.
+- **Secure RSVP & WhatsApp Integration:** Interactive guest-count steppers for all five functions, validated and persisted server-side to **Supabase PostgreSQL** (`wedding_rsvps`) with RLS, honeypot, interaction-timing, and persistent Postgres IP-hash rate limiting, followed by a pre-filled WhatsApp confirmation message.
 
 ---
 
-## Wedding Details
+## Wedding Schedule & Dress Code
 
-- **Couple:** Khatija & Md Gaus (`KM`)
-- **Invitation Line:** *"Together with our families, we invite you to our wedding"*
-- **Wedding Date & Time:** Monday, 25 January 2027 at 7:00 pm
-- **Venue:** *Not yet specified in the reference PDFs*
-
-### Celebrations Schedule
-
-| Function | Hindi | Day & Date | Time |
-| :--- | :--- | :--- | :--- |
-| **Haldi** | हल्दी | Saturday, 23 January 2027 | 10:30 am |
-| **Mehendi** | मेहंदी | Saturday, 23 January 2027 | 5:00 pm |
-| **Sangeet** | संगीत | Sunday, 24 January 2027 | 7:30 pm |
-| **Wedding (Vivah)** | विवाह | Monday, 25 January 2027 | 7:00 pm |
-| **Reception** | रिसेप्शन | Tuesday, 26 January 2027 | 7:30 pm |
-
-### Dress Code
-
-| Function | Attire & Colour Palette |
-| :--- | :--- |
-| **Haldi** | Yellow and white, clothes you don't mind staining |
-| **Mehendi** | Greens and soft pinks |
-| **Sangeet** | Jewel tones and sparkle |
-| **Wedding (Vivah)** | Traditional Indian, in any colour you love |
-| **Reception** | Evening wear, sherwanis, suits, sarees and gowns |
-
-### RSVP Flow (Planned)
-
-Guests open the online invitation, enter their name, set the number of attendees for each of the five functions (defaulting to `1`), and tap **Send on WhatsApp**. This opens WhatsApp with a pre-filled reply—nothing is sent until the guest presses send.
-
-*Note: The target WhatsApp phone number, venue details, and RSVP deadline are not yet included in the reference PDFs.*
+| Function | Hindi | Day & Date | Time | Dress Code |
+| :--- | :--- | :--- | :--- | :--- |
+| **Haldi** | हल्दी | Saturday, 23 January 2027 | 10:30 am | Yellow and white, clothes you don't mind staining |
+| **Mehendi** | मेहंदी | Saturday, 23 January 2027 | 5:00 pm | Greens and soft pinks |
+| **Sangeet** | संगीत | Sunday, 24 January 2027 | 7:30 pm | Jewel tones and sparkle |
+| **Wedding (Vivah)** | विवाह | Monday, 25 January 2027 | 7:00 pm | Traditional Indian, in any colour you love |
+| **Reception** | रिसेप्शन | Tuesday, 26 January 2027 | 7:30 pm | Evening wear, sherwanis, suits, sarees and gowns |
 
 ---
 
 ## Tech Stack
 
-- **Framework:** [Next.js](https://nextjs.org) `16.5.3` (App Router)
-  - `cacheComponents: true` and `partialPrefetching: true` enabled in `next.config.ts`
-  - Turbopack CSS loader configured for `@tailwindcss/turbopack`
-- **UI & Styling:** React `19.3.1`, Tailwind CSS `4.3.3` (`@tailwindcss/turbopack`), `Geist` & `Geist_Mono` via `next/font/google`
-- **Language & Linting:** TypeScript `^5` (`strict: true`, `@/*` path alias), ESLint `^10` with `eslint-config-next` (`core-web-vitals` + `typescript`)
-- **Backend / Local Dev:** [Supabase](https://supabase.com) local stack configured via `supabase/config.toml` (PostgreSQL 17, Auth, Storage, Realtime, Edge Runtime on Deno 2, Studio, and local SMTP testing)
+- **Framework:** [Next.js](https://nextjs.org) `16.5.3` (App Router, `cacheComponents: true`, `partialPrefetching: true`, `@tailwindcss/turbopack`)
+- **UI & Animations:** React `19.3.1`, Tailwind CSS `4.3.3`, [Framer Motion](https://www.framer.com/motion/), [Lucide React](https://lucide.dev)
+- **Typography (`next/font/google`):** `Great Vibes` (calligraphy), `Cormorant Garamond` (editorial serif), `Plus Jakarta Sans` (labels & UI)
+- **Database & Security:** Hosted [Supabase](https://supabase.com) PostgreSQL (`@supabase/supabase-js`) with Row Level Security (RLS), `CHECK` constraints, server-only `service_role` inserts, and persistent Postgres RPC rate limiting (`check_rsvp_rate_limit`)
+- **Language & Linting:** TypeScript `^5` (`strict: true`), ESLint `^10` (`eslint-config-next`)
 
 ---
 
@@ -69,32 +55,44 @@ Guests open the online invitation, enter their name, set the number of attendees
 ```text
 .
 ├── app/
-│   ├── favicon.ico
-│   ├── globals.css              # Tailwind v4 import & light/dark CSS variables
-│   ├── layout.tsx               # Root layout with Geist & Geist Mono fonts
-│   └── page.tsx                 # Starter landing page (to be replaced with wedding UI)
-├── public/                      # Default Next.js/Vercel SVG assets
-├── supabase/
-│   ├── .gitignore
-│   └── config.toml              # Local Supabase configuration (project_id = "my-app")
-├── AGENTS.md                    # Next.js 16 agent rules & upgrade reminders
-├── eslint.config.mjs            # ESLint flat config (Next.js core-web-vitals + TS)
-├── next.config.ts               # Next.js config (cacheComponents, partialPrefetching, Turbopack)
-├── next-env.d.ts
-├── package.json                 # Project scripts and dependencies ("my-app" v0.1.0)
-├── tsconfig.json                # TypeScript strict configuration
-├── Khatija & Md Gaus — Wedding Details.pdf
-└── Khatija_Md_Gaus_Wedding_Details.pdf
+│   ├── api/rsvp/route.ts                # Server-only RSVP validation, rate limiting & Supabase insert
+│   ├── apple-icon.png                   # Apple touch icon
+│   ├── globals.css                      # Midnight & antique-gold tokens, starry grain texture
+│   ├── icon.png                         # Site favicon
+│   ├── layout.tsx                       # Google Fonts, metadataBase, Open Graph & Twitter cards
+│   └── page.tsx                         # Main wedding invitation page
+├── components/
+│   ├── ornaments/
+│   │   ├── FloralDivider.tsx            # Symmetrical gold lotus & vine divider
+│   │   ├── MonogramSeal.tsx             # Circular "KM • KHATIJA & MD GAUS • 25 JAN 2027" seal
+│   │   └── MughalArchFrame.tsx          # Pointed double-line Mughal arch frame
+│   └── sections/
+│       ├── CinematicOpening.tsx         # Tap-to-light diya & warm candlelight reveal
+│       ├── ScratchDateReveal.tsx        # Canvas gold-foil scratch cards + .ics export
+│       ├── WeddingInvitation.tsx        # Framed invitation card
+│       ├── CelebrationsTimeline.tsx     # Alternating 5-event timeline + .ics downloads
+│       ├── CountdownTimer.tsx           # Live Days:Hours:Minutes:Seconds countdown
+│       ├── DressCodeSection.tsx         # Attire illustration & colour swatches
+│       ├── RsvpForm.tsx                 # Guest name, 5 steppers, Supabase + WhatsApp
+│       └── FooterSection.tsx            # Ornamental footer with KM seal
+├── lib/
+│   ├── calendar.ts                      # .ics calendar event generator
+│   ├── supabase-admin.ts                # Server-only Supabase client (service_role)
+│   ├── wedding-data.ts                  # Couple details, 5 functions & dress code swatches
+│   └── whatsapp.ts                      # Pre-filled WhatsApp confirmation URL builder
+├── public/
+│   ├── images/                          # Optimized Mughal arch & ceremony illustrations
+│   └── share-image-1200x630.png         # Social share preview image
+└── supabase/
+    ├── config.toml                      # Supabase CLI configuration
+    └── migrations/
+        ├── 20261224100000_create_wedding_rsvps.sql
+        └── 20261224120000_add_rsvp_rate_limits.sql
 ```
 
 ---
 
 ## Getting Started
-
-### Prerequisites
-
-- **Node.js** (v20+ recommended, matching `@types/node` `^20`) and `npm`
-- **Supabase CLI** & **Docker** (optional, for running the local Supabase stack)
 
 ### 1. Install Dependencies
 
@@ -102,7 +100,26 @@ Guests open the online invitation, enter their name, set the number of attendees
 npm install
 ```
 
-### 2. Run the Next.js Development Server
+### 2. Configure Environment Variables
+
+Create `.env.local` (already gitignored) using `.env.example` as a template:
+
+```env
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+WHATSAPP_RECEIVING_NUMBER=919XXXXXXXXX
+# Optional for custom domain Open Graph resolution:
+# NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
+
+### 3. Apply Supabase Migrations
+
+Run both SQL migrations in your hosted Supabase project's **SQL Editor** (in order):
+
+1. `supabase/migrations/20261224100000_create_wedding_rsvps.sql`
+2. `supabase/migrations/20261224120000_add_rsvp_rate_limits.sql`
+
+### 4. Run Locally
 
 ```bash
 npm run dev
@@ -119,30 +136,10 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `npm run start` | Serves the production build |
 | `npm run lint` | Runs ESLint across the project |
 
-### 3. Local Supabase (Optional)
-
-If you are using the local Supabase environment configured in `supabase/config.toml`:
-
-```bash
-supabase start
-```
-
-Default local service ports configured in `supabase/config.toml`:
-
-| Service | Port |
-| :--- | :--- |
-| API (`[api]`) | `54321` |
-| PostgreSQL 17 (`[db]`) | `54322` |
-| Shadow DB (`[db]`) | `54320` |
-| Supabase Studio (`[studio]`) | `54323` |
-| Local SMTP Web UI (`[local_smtp]`) | `54324` |
-| Analytics (`[analytics]`) | `54327` |
-| Edge Runtime Inspector (`[edge_runtime]`) | `8083` |
-
 ---
 
-## Next Steps / TODOs
+## Deploying to Vercel
 
-- Replace the default `create-next-app` UI in `app/page.tsx` and metadata in `app/layout.tsx` with the Khatija & Md Gaus (`KM`) wedding invitation.
-- Add venue details, RSVP deadline, and WhatsApp recipient number once finalized.
-- Implement the 5-function RSVP form (defaulting each function's guest count to `1`) with WhatsApp pre-filled message generation (and optional Supabase persistence).
+1. Import this repository in [Vercel](https://vercel.com/new).
+2. Add `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `WHATSAPP_RECEIVING_NUMBER` in **Project Settings → Environment Variables**.
+3. Ensure both Supabase migrations have been executed on your hosted Supabase project, then deploy.
