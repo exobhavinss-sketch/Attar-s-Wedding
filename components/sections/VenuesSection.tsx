@@ -63,22 +63,36 @@ export function VenuesSection() {
                   aria-hidden="true"
                 />
 
-                {/* Function header & pin icon */}
+                {/* Card content in clear visual hierarchy */}
                 <div className="flex flex-col items-center text-center">
+                  {/* 1. Prominent Function Heading */}
+                  <h3 className="font-serif text-3xl sm:text-4xl font-semibold uppercase tracking-[0.2em] text-gold-gradient leading-none">
+                    {fn.name}
+                  </h3>
+                  <p className="mt-1.5 font-sans text-sm tracking-[0.16em] text-gold-light/85">
+                    {fn.hindiName}
+                  </p>
+                  <div
+                    className="my-4 h-px w-24 bg-gradient-to-r from-transparent via-gold/60 to-transparent"
+                    aria-hidden="true"
+                  />
+
+                  {/* 2. Location Icon */}
                   <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 bg-obsidian-elevated shadow-[0_0_18px_rgba(201,164,92,0.18)]">
                     <MapPin className="h-5 w-5 text-gold-light" aria-hidden="true" />
                   </div>
 
-                  <p className="font-sans text-[11px] uppercase tracking-[0.22em] text-gold-light/90">
-                    {fn.name} &bull; {fn.hindiName}
-                  </p>
-                  <p className="mt-1 font-serif text-sm text-stone">
+                  {/* 3. Date and Time */}
+                  <p className="font-sans text-[11px] uppercase tracking-[0.18em] text-stone">
                     {fn.fullDate} &bull; {fn.time}
                   </p>
 
-                  <h3 className="mt-4 font-serif text-2xl sm:text-[26px] font-medium text-ivory leading-snug">
+                  {/* 4. Venue Name */}
+                  <h4 className="mt-3.5 font-serif text-2xl sm:text-[26px] font-medium text-ivory leading-snug">
                     {fn.venue.name}
-                  </h3>
+                  </h4>
+
+                  {/* 5. Complete Venue Address */}
                   <p className="mt-1.5 max-w-[340px] font-serif text-sm sm:text-base text-stone/90 leading-relaxed">
                     {fn.venue.address}
                   </p>
