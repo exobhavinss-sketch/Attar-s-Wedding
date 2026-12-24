@@ -12,14 +12,14 @@ interface CinematicOpeningProps {
 }
 
 const FLOATING_PARTICLES = [
-  { left: "28%", bottom: "26%", delay: 0.1, duration: 4.8, size: 3 },
-  { left: "66%", bottom: "24%", delay: 0.8, duration: 5.4, size: 2.5 },
-  { left: "42%", bottom: "32%", delay: 1.4, duration: 4.4, size: 3 },
-  { left: "58%", bottom: "34%", delay: 0.4, duration: 5.8, size: 2 },
-  { left: "34%", bottom: "40%", delay: 1.9, duration: 5.1, size: 2.5 },
-  { left: "62%", bottom: "42%", delay: 1.1, duration: 4.6, size: 3 },
-  { left: "48%", bottom: "22%", delay: 0.6, duration: 5.2, size: 2 },
-  { left: "53%", bottom: "29%", delay: 2.1, duration: 4.9, size: 2.5 },
+  { left: "28%", bottom: "28%", delay: 0.1, duration: 4.8, size: 3.5 },
+  { left: "66%", bottom: "26%", delay: 0.8, duration: 5.4, size: 3 },
+  { left: "42%", bottom: "34%", delay: 1.4, duration: 4.4, size: 3.5 },
+  { left: "58%", bottom: "36%", delay: 0.4, duration: 5.8, size: 2.5 },
+  { left: "34%", bottom: "42%", delay: 1.9, duration: 5.1, size: 3 },
+  { left: "62%", bottom: "44%", delay: 1.1, duration: 4.6, size: 3.5 },
+  { left: "48%", bottom: "24%", delay: 0.6, duration: 5.2, size: 2.5 },
+  { left: "53%", bottom: "31%", delay: 2.1, duration: 4.9, size: 3 },
 ];
 
 export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
@@ -42,7 +42,7 @@ export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
 
   return (
     <section
-      className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-midnight"
+      className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-beige"
       aria-label="Wedding Invitation Opening"
     >
       <div
@@ -56,23 +56,21 @@ export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
           }
         }}
         aria-label={isLit ? "Lantern illuminated" : "Tap to illuminate"}
-        className={`relative h-[100dvh] w-full max-w-[480px] overflow-hidden select-none ${
+        className={`relative h-[100dvh] w-full max-w-[480px] overflow-hidden select-none shadow-[0_0_60px_rgba(73,59,46,0.14)] ${
           isLit ? "cursor-default" : "cursor-pointer"
         }`}
       >
-        {/* Base dark-emerald carved Mughal Islamic arch + hanging brass fanous */}
         <Image
-          src="/images/mughal-fanous-alcove.jpg"
-          alt="Carved dark-emerald Mughal Islamic arch with a hanging brass fanous lantern over a marble platform"
+          src="/images/mughal-fanous-beige.jpg"
+          alt="Warm sandstone Mughal Islamic arch with a hanging brass fanous lantern over a cream marble platform"
           fill
           priority
           sizes="(max-width: 480px) 100vw, 480px"
           className={`object-cover object-center transition-all duration-[1800ms] ease-out ${
-            isLit ? "brightness-110 contrast-105" : "brightness-[0.72] contrast-105"
+            isLit ? "brightness-[1.03] saturate-[1.06]" : "brightness-[0.94] saturate-[0.92]"
           }`}
         />
 
-        {/* Gradual warm golden illumination spreading from the fanous across the arch */}
         <motion.div
           initial={false}
           animate={{ opacity: isLit ? 1 : 0 }}
@@ -80,26 +78,23 @@ export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
           className="pointer-events-none absolute inset-0"
           aria-hidden="true"
         >
-          {/* Warm golden-amber wash across the carved geometric stone & spandrels */}
           <div
-            className="absolute inset-0 mix-blend-color-dodge"
+            className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 92% 72% at 50% 62%, rgba(255, 194, 92, 0.34) 0%, rgba(214, 152, 58, 0.18) 46%, transparent 80%)",
+                "radial-gradient(ellipse 92% 72% at 50% 66%, rgba(255, 226, 155, 0.28) 0%, rgba(214, 182, 110, 0.14) 46%, transparent 80%)",
             }}
           />
 
-          {/* Soft golden reflection spreading onto the marble platform */}
           <div
             className="absolute inset-x-[10%] bottom-[4%] h-[18%]"
             style={{
               background:
-                "radial-gradient(ellipse 52% 55% at 50% 35%, rgba(255, 188, 86, 0.36) 0%, rgba(214, 152, 58, 0.12) 55%, transparent 85%)",
+                "radial-gradient(ellipse 52% 55% at 50% 35%, rgba(255, 232, 175, 0.34) 0%, rgba(214, 182, 110, 0.12) 55%, transparent 85%)",
             }}
           />
         </motion.div>
 
-        {/* Illuminated inner glow inside the hanging brass fanous glass panels */}
         <AnimatePresence>
           {isLit && (
             <motion.div
@@ -109,25 +104,23 @@ export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
               className="pointer-events-none absolute left-1/2 bottom-[25.5%] z-10 -translate-x-1/2"
               aria-hidden="true"
             >
-              {/* Outer warm lantern aura */}
               <motion.div
                 animate={
                   prefersReducedMotion
                     ? undefined
                     : {
-                        scale: [1, 1.07, 0.98, 1.04, 1],
+                        scale: [1, 1.06, 0.98, 1.04, 1],
                         opacity: [0.75, 0.92, 0.72, 0.88, 0.75],
                       }
                 }
                 transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                className="h-32 w-32 -translate-y-1/2 rounded-full"
+                className="h-36 w-36 -translate-y-1/2 rounded-full"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(255, 224, 145, 0.72) 0%, rgba(255, 168, 64, 0.34) 38%, rgba(214, 140, 40, 0.1) 62%, transparent 78%)",
+                    "radial-gradient(circle, rgba(255, 232, 165, 0.65) 0%, rgba(214, 182, 110, 0.28) 40%, transparent 76%)",
                 }}
               />
 
-              {/* Bright warm core centered inside the fanous glass */}
               <motion.div
                 animate={
                   prefersReducedMotion
@@ -137,17 +130,16 @@ export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
                       }
                 }
                 transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute left-1/2 top-0 h-14 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[2px]"
+                className="absolute left-1/2 top-0 h-11 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[2px]"
                 style={{
                   background:
-                    "radial-gradient(ellipse at center, rgba(255, 250, 224, 0.95) 0%, rgba(255, 200, 96, 0.72) 55%, transparent 100%)",
+                    "radial-gradient(ellipse at center, rgba(255, 252, 235, 0.95) 0%, rgba(240, 200, 110, 0.72) 55%, transparent 100%)",
                 }}
               />
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Subtle floating golden light particles when illuminated */}
         <AnimatePresence>
           {isLit && !prefersReducedMotion && (
             <div
@@ -159,7 +151,7 @@ export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
                   key={i}
                   initial={{ opacity: 0, y: 0 }}
                   animate={{
-                    opacity: [0, 0.65, 0.35, 0],
+                    opacity: [0, 0.75, 0.4, 0],
                     y: [-6, -54, -108],
                   }}
                   transition={{
@@ -174,7 +166,7 @@ export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
                     bottom: p.bottom,
                     width: p.size,
                     height: p.size,
-                    boxShadow: "0 0 8px rgba(229, 204, 142, 0.8)",
+                    boxShadow: "0 0 8px rgba(214, 182, 110, 0.85)",
                   }}
                 />
               ))}
@@ -182,7 +174,6 @@ export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
           )}
         </AnimatePresence>
 
-        {/* Top Header: "You're Invited" before illumination */}
         <AnimatePresence>
           {!isLit && (
             <motion.div
@@ -190,32 +181,31 @@ export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.9, ease: "easeOut" }}
-              className="pointer-events-none absolute inset-x-0 top-[7%] z-20 text-center px-6"
+              className="pointer-events-none absolute inset-x-0 top-[6.5%] z-20 flex justify-center px-6"
             >
-              <p className="font-script text-4xl sm:text-5xl text-gold-gradient">
+              <p className="rounded-full bg-soft-ivory/80 px-5 py-1 font-script text-4xl sm:text-5xl text-gold-gradient backdrop-blur-[2px]">
                 You&apos;re Invited
               </p>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Center Arch Reveal: Couple names after illuminating lantern */}
         <AnimatePresence>
           {isLit && (
             <motion.div
               initial={{ opacity: 0, y: 14, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 1.3, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute inset-x-0 top-[27%] z-20 flex flex-col items-center px-10 text-center"
+              className="pointer-events-none absolute inset-x-0 top-[26%] z-20 flex flex-col items-center px-10 text-center"
             >
               <div
-                className="rounded-3xl px-6 py-4"
+                className="px-7 py-5"
                 style={{
                   background:
-                    "radial-gradient(ellipse at center, rgba(7, 27, 23, 0.86) 0%, rgba(7, 27, 23, 0.52) 65%, transparent 100%)",
+                    "radial-gradient(closest-side, rgba(245, 239, 228, 0.88) 0%, rgba(245, 239, 228, 0.58) 65%, transparent 100%)",
                 }}
               >
-                <p className="font-serif text-sm sm:text-base tracking-wide text-ivory/95 mb-2">
+                <p className="font-serif text-sm sm:text-base tracking-wide text-ink mb-2 font-medium">
                   Welcome to the wedding of
                 </p>
                 <h1 className="font-script text-5xl sm:text-[54px] leading-[1.08] text-gold-gradient">
@@ -229,19 +219,20 @@ export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
           )}
         </AnimatePresence>
 
-        {/* Bottom Prompt: "Tap to illuminate" -> "Scroll down" */}
         <div className="absolute inset-x-0 bottom-[5.5%] z-30 flex justify-center px-6">
           <AnimatePresence mode="wait">
             {!isLit ? (
               <motion.p
                 key="tap-prompt"
                 initial={{ opacity: 0 }}
-                animate={prefersReducedMotion ? { opacity: 0.9 } : { opacity: [0.55, 1, 0.55] }}
+                animate={
+                  prefersReducedMotion ? { opacity: 0.95 } : { opacity: [0.65, 1, 0.65] }
+                }
                 exit={{ opacity: 0, y: 8 }}
                 transition={{
                   opacity: { duration: 2.4, repeat: Infinity, ease: "easeInOut" },
                 }}
-                className="font-serif italic text-base sm:text-lg tracking-wide text-gold-light"
+                className="rounded-full bg-soft-ivory/85 px-5 py-1.5 font-serif italic text-base sm:text-lg tracking-wide text-ink border border-[rgba(140,115,83,0.3)] shadow-sm backdrop-blur-[2px]"
               >
                 Tap to illuminate
               </motion.p>
@@ -253,27 +244,26 @@ export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 1.1, ease: "easeOut" }}
-                className="group flex flex-col items-center gap-1 text-ivory/90 hover:text-gold-light transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 rounded-full px-4 py-1"
+                className="group flex flex-col items-center gap-1 rounded-full bg-soft-ivory/85 px-5 py-1.5 text-ink hover:text-bronze border border-[rgba(140,115,83,0.3)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
               >
                 <span className="font-serif italic text-sm sm:text-base tracking-wide">
                   Scroll down
                 </span>
                 <motion.span
-                  animate={prefersReducedMotion ? undefined : { y: [0, 5, 0] }}
+                  animate={prefersReducedMotion ? undefined : { y: [0, 4, 0] }}
                   transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <ChevronDown className="h-4 w-4 text-gold-light" />
+                  <ChevronDown className="h-4 w-4 text-bronze" />
                 </motion.span>
               </motion.button>
             )}
           </AnimatePresence>
         </div>
 
-        {/* Subtle emerald vignette framing */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
-            boxShadow: "inset 0 0 64px rgba(7, 27, 23, 0.85)",
+            boxShadow: "inset 0 0 48px rgba(73, 59, 46, 0.18)",
           }}
           aria-hidden="true"
         />
@@ -281,4 +271,3 @@ export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
     </section>
   );
 }
-

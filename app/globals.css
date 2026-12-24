@@ -1,64 +1,78 @@
 @import "tailwindcss";
 
 :root {
-  --midnight: #0d0c0f;
-  --obsidian: #151318;
-  --obsidian-elevated: #1c1920;
-  --gold: #c9a45c;
-  --gold-light: #e5c67a;
-  --gold-dark: #9e7e3e;
-  --ivory: #f4efe6;
-  --stone: #b8b0a2;
+  --beige: #e8dcc8;
+  --soft-ivory: #f5efe4;
+  --cream: #f1e7d7;
+  --champagne: #e4d3bb;
+  --gold: #b99a68;
+  --gold-light: #d6b66e;
+  --bronze: #8c7353;
+  --ink: #493b2e;
+  --ink-muted: #75634f;
+  --border-bronze: rgba(140, 115, 83, 0.3);
 }
 
 @theme inline {
-  --color-midnight: var(--midnight);
-  --color-obsidian: var(--obsidian);
-  --color-obsidian-elevated: var(--obsidian-elevated);
+  --color-beige: var(--beige);
+  --color-soft-ivory: var(--soft-ivory);
+  --color-cream: var(--cream);
+  --color-champagne: var(--champagne);
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
-  --color-gold-dark: var(--gold-dark);
-  --color-ivory: var(--ivory);
-  --color-stone: var(--stone);
+  --color-bronze: var(--bronze);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
 
   --font-script: var(--font-script), "Great Vibes", cursive;
   --font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-arabic: var(--font-arabic), "Amiri", serif;
 }
 
 html {
-  background-color: #0d0c0f;
-  color: #f4efe6;
+  background-color: #e8dcc8;
+  color: #493b2e;
   scroll-behavior: smooth;
 }
 
-.bg-starry-grain {
-  background-color: #0d0c0f;
+/* Warm Handmade Paper & Subtle Mashrabiya Geometric Lattice Texture */
+.bg-parchment-lattice {
+  background-color: #e8dcc8;
   background-image:
-    radial-gradient(1px 1px at 18% 22%, rgba(229, 198, 122, 0.22) 0%, transparent 100%),
-    radial-gradient(1px 1px at 72% 14%, rgba(244, 239, 230, 0.16) 0%, transparent 100%),
-    radial-gradient(1.2px 1.2px at 44% 58%, rgba(229, 198, 122, 0.18) 0%, transparent 100%),
-    radial-gradient(1px 1px at 86% 66%, rgba(244, 239, 230, 0.14) 0%, transparent 100%),
-    radial-gradient(1px 1px at 26% 82%, rgba(229, 198, 122, 0.15) 0%, transparent 100%),
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201, 164, 92, 0.06) 0%, transparent 70%);
-  background-size: 420px 420px, 520px 520px, 380px 380px, 480px 480px, 440px 440px, 100% 100%;
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(245, 239, 228, 0.72) 0%, transparent 70%),
+    radial-gradient(ellipse 75% 45% at 50% 100%, rgba(228, 211, 187, 0.65) 0%, transparent 75%),
+    radial-gradient(1px 1px at 20% 25%, rgba(185, 154, 104, 0.16) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78% 18%, rgba(140, 115, 83, 0.12) 0%, transparent 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(140, 115, 83, 0.04) 0px,
+      rgba(140, 115, 83, 0.04) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(140, 115, 83, 0.04) 0px,
+      rgba(140, 115, 83, 0.04) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  background-size: 100% 100%, 100% 100%, 420px 420px, 520px 520px, 56px 56px, 56px 56px;
 }
 
+/* Rich Antique Gold & Bronze Gradient for Headings on Beige/Ivory */
 .text-gold-gradient {
   background: linear-gradient(
     135deg,
-    #f5e3a8 0%,
-    #e5c67a 32%,
-    #c9a45c 68%,
-    #a8843f 100%
+    #8c7353 0%,
+    #b99a68 38%,
+    #9c7d4d 72%,
+    #6e573b 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-.border-gold-subtle {
-  border-color: rgba(201, 164, 92, 0.28);
 }
 
 @media (prefers-reduced-motion: reduce) {

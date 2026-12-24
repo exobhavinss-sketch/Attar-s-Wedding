@@ -25,7 +25,7 @@ export function DressCodeSection() {
             Dress code
           </h2>
           <FloralDivider />
-          <p className="mt-4 font-serif italic text-sm sm:text-base text-stone">
+          <p className="mt-4 font-serif italic text-sm sm:text-base text-ink-muted">
             A colour for each function,
             <br />
             if you&apos;d like a hint.
@@ -37,11 +37,11 @@ export function DressCodeSection() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9 }}
-          className="relative mx-auto mt-6 mb-6 aspect-[16/9] w-full overflow-hidden rounded-lg"
+          className="relative mx-auto mt-6 mb-6 aspect-[16/9] w-full overflow-hidden rounded-xl border border-[rgba(140,115,83,0.3)] bg-beige shadow-[0_8px_24px_rgba(73,59,46,0.1)]"
         >
           <Image
-            src="/images/dress-code-guests.jpg"
-            alt="Wedding guests in traditional Indian attire"
+            src="/images/dress-code-guests-beige.jpg"
+            alt="Wedding guests in traditional South Asian wedding attire"
             fill
             loading="lazy"
             sizes="(max-width: 460px) 100vw, 460px"
@@ -51,13 +51,13 @@ export function DressCodeSection() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(to bottom, #0D0C0F 0%, transparent 18%, transparent 78%, #0D0C0F 100%)",
+                "linear-gradient(to bottom, rgba(232,220,200,0.45) 0%, transparent 16%, transparent 82%, rgba(232,220,200,0.65) 100%)",
             }}
             aria-hidden="true"
           />
         </motion.div>
 
-        <div className="divide-y divide-gold/15 border-t border-b border-gold/15">
+        <div className="divide-y divide-[rgba(140,115,83,0.25)] border-t border-b border-[rgba(140,115,83,0.25)]">
           {WEDDING_FUNCTIONS.map((fn, index) => (
             <motion.div
               key={fn.id}
@@ -69,14 +69,14 @@ export function DressCodeSection() {
             >
               <div className="min-w-0">
                 <div className="flex items-baseline gap-2">
-                  <h3 className="font-serif text-lg sm:text-xl font-medium text-ivory">
+                  <h3 className="font-serif text-lg sm:text-xl font-semibold text-ink">
                     {fn.name}
                   </h3>
-                  <span className="font-sans text-xs text-stone">
+                  <span className="font-sans text-xs text-ink-muted">
                     {fn.hindiName}
                   </span>
                 </div>
-                <p className="mt-0.5 font-serif text-xs sm:text-sm text-stone/90 leading-snug">
+                <p className="mt-0.5 font-serif text-xs sm:text-sm text-ink-muted leading-snug">
                   {fn.dressCode}
                 </p>
               </div>
@@ -88,7 +88,7 @@ export function DressCodeSection() {
                 {fn.swatches.map((hex) => (
                   <span
                     key={hex}
-                    className="h-6 w-6 rounded-full border border-white/20 shadow-sm"
+                    className="h-6 w-6 rounded-full border border-[rgba(140,115,83,0.45)] shadow-sm"
                     style={{ backgroundColor: hex }}
                     title={hex}
                   />

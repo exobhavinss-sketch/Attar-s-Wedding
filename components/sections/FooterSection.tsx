@@ -9,7 +9,7 @@ import { WEDDING_COUPLE } from "@/lib/wedding-data";
 export function FooterSection() {
   return (
     <footer
-      className="relative px-4 pt-12 pb-20 text-center"
+      className="relative px-4 pt-14 pb-20 text-center"
       aria-label="Wedding Footer"
     >
       <motion.div
@@ -24,8 +24,11 @@ export function FooterSection() {
         <p className="font-script text-4xl sm:text-5xl text-gold-gradient">
           {WEDDING_COUPLE.groom} &amp; {WEDDING_COUPLE.bride}
         </p>
-        <p className="mt-3 font-sans text-[11px] uppercase tracking-[0.24em] text-stone">
+        <p className="mt-3 font-sans text-[11px] uppercase tracking-[0.24em] text-ink-muted font-medium">
           23 – 26 January 2027
+        </p>
+        <p className="mt-3 font-serif italic text-sm text-ink-muted">
+          We look forward to celebrating with your presence and prayers.
         </p>
       </motion.div>
     </footer>

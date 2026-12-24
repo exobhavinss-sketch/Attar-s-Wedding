@@ -94,7 +94,7 @@ export function RsvpForm() {
   return (
     <section
       id="rsvp"
-      className="relative px-4 py-16 sm:py-24"
+      className="relative bg-soft-ivory/65 px-4 py-16 sm:py-24 border-y border-[rgba(140,115,83,0.18)]"
       aria-label="RSVP"
     >
       <motion.div
@@ -126,7 +126,7 @@ export function RsvpForm() {
           <div>
             <label
               htmlFor="guest-name"
-              className="block font-sans text-[11px] uppercase tracking-[0.22em] text-stone mb-2.5"
+              className="block font-sans text-[11px] uppercase tracking-[0.22em] text-ink-muted font-medium mb-2.5"
             >
               Your Name
             </label>
@@ -141,11 +141,11 @@ export function RsvpForm() {
                 if (errorMessage) setErrorMessage(null);
               }}
               placeholder="e.g. Shreya Sharma"
-              className="w-full rounded-xl border border-gold/25 bg-obsidian-elevated/90 px-4 py-3.5 font-serif text-base text-ivory placeholder:text-stone/50 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/60 transition-colors"
+              className="w-full rounded-xl border border-[rgba(140,115,83,0.35)] bg-cream px-4 py-3.5 font-serif text-base text-ink placeholder:text-ink-muted/60 focus:border-bronze focus:outline-none focus:ring-1 focus:ring-gold/60 transition-colors"
             />
           </div>
 
-          <div className="divide-y divide-gold/15 border-t border-b border-gold/15">
+          <div className="divide-y divide-[rgba(140,115,83,0.22)] border-t border-b border-[rgba(140,115,83,0.22)]">
             {WEDDING_FUNCTIONS.map((fn) => {
               const value = counts[fn.id];
               return (
@@ -154,8 +154,10 @@ export function RsvpForm() {
                   className="flex items-center justify-between gap-4 py-3.5"
                 >
                   <div>
-                    <p className="font-serif text-lg text-ivory">{fn.name}</p>
-                    <p className="font-sans text-[11px] text-stone">
+                    <p className="font-serif text-lg font-medium text-ink">
+                      {fn.name}
+                    </p>
+                    <p className="font-sans text-[11px] text-ink-muted">
                       {fn.shortDate}
                     </p>
                   </div>
@@ -166,13 +168,13 @@ export function RsvpForm() {
                       onClick={() => updateCount(fn.id, -1)}
                       disabled={value <= 0 || isSubmitting}
                       aria-label={`Decrease guests for ${fn.name}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/30 bg-obsidian text-ivory/85 hover:border-gold hover:text-gold-light disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(140,115,83,0.4)] bg-champagne text-ink hover:bg-gold/30 hover:border-bronze disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
 
                     <span
-                      className="w-5 text-center font-serif text-lg tabular-nums text-ivory"
+                      className="w-5 text-center font-serif text-lg font-semibold tabular-nums text-ink"
                       aria-live="polite"
                     >
                       {value}
@@ -183,7 +185,7 @@ export function RsvpForm() {
                       onClick={() => updateCount(fn.id, 1)}
                       disabled={value >= 20 || isSubmitting}
                       aria-label={`Increase guests for ${fn.name}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/30 bg-obsidian text-ivory/85 hover:border-gold hover:text-gold-light disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(140,115,83,0.4)] bg-champagne text-ink hover:bg-gold/30 hover:border-bronze disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
                     >
                       <Plus className="h-3.5 w-3.5" />
                     </button>
@@ -196,7 +198,7 @@ export function RsvpForm() {
           {errorMessage && (
             <div
               role="alert"
-              className="rounded-xl border border-red-400/30 bg-red-950/35 px-4 py-3 font-serif text-sm text-red-200 text-center"
+              className="rounded-xl border border-red-800/30 bg-red-100/80 px-4 py-3 font-serif text-sm text-red-900 text-center"
             >
               {errorMessage}
             </div>
@@ -205,10 +207,10 @@ export function RsvpForm() {
           {submittedName && whatsappFallbackUrl && (
             <div
               role="status"
-              className="rounded-xl border border-gold/35 bg-obsidian-elevated px-4 py-3.5 text-center space-y-2"
+              className="rounded-xl border border-[rgba(140,115,83,0.4)] bg-cream px-4 py-3.5 text-center space-y-2 shadow-sm"
             >
-              <p className="inline-flex items-center justify-center gap-2 font-serif text-sm sm:text-base text-gold-light">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <p className="inline-flex items-center justify-center gap-2 font-serif text-sm sm:text-base font-medium text-ink">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-bronze" />
                 Thank you, {submittedName}! Your RSVP has been recorded.
               </p>
               <div>
@@ -216,7 +218,7 @@ export function RsvpForm() {
                   href={whatsappFallbackUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-serif text-xs sm:text-sm text-ivory underline decoration-gold/60 underline-offset-4 hover:text-gold-light"
+                  className="font-serif text-xs sm:text-sm text-bronze underline decoration-gold underline-offset-4 hover:text-ink"
                 >
                   Tap here if WhatsApp didn&apos;t open automatically
                 </a>
@@ -228,7 +230,7 @@ export function RsvpForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex w-full max-w-[280px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-b from-[#9B7F46] to-[#7D6333] px-7 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-ivory shadow-[0_6px_24px_rgba(0,0,0,0.5)] hover:from-[#AD8E50] hover:to-[#8B6F3A] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
+              className="inline-flex w-full max-w-[280px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-b from-[#D6B66E] via-[#C4A35D] to-[#B99A68] px-7 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-ink border border-[rgba(140,115,83,0.45)] shadow-[0_6px_20px_rgba(73,59,46,0.16)] hover:brightness-105 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
             >
               {isSubmitting ? (
                 <>
@@ -243,7 +245,7 @@ export function RsvpForm() {
               )}
             </button>
 
-            <p className="mt-4 max-w-[280px] text-center font-serif italic text-xs sm:text-sm text-stone/85 leading-relaxed">
+            <p className="mt-4 max-w-[280px] text-center font-serif italic text-xs sm:text-sm text-ink-muted leading-relaxed">
               This opens WhatsApp with your reply written out. Nothing is sent
               until you press send.
             </p>

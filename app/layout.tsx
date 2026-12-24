@@ -79,7 +79,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#071B17",
+  themeColor: "#E8DCC8",
   width: "device-width",
   initialScale: 1,
 };
@@ -90,7 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${greatVibes.variable} ${cormorantGaramond.variable} ${plusJakartaSans.variable} ${amiri.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full bg-midnight text-ivory font-serif selection:bg-gold/30 selection:text-gold-light overflow-x-hidden">
+      <body className="min-h-full bg-beige text-ink font-serif selection:bg-gold/30 selection:text-ink overflow-x-hidden">
         {children}
       </body>
     </html>

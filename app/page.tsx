@@ -12,7 +12,7 @@ import {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-starry-grain text-ivory">
+    <main className="min-h-screen bg-parchment-lattice text-ink">
       <CinematicOpening />
       <ScratchDateReveal />
       <WeddingInvitation />

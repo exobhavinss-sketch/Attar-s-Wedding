@@ -47,7 +47,7 @@ export function CountdownTimer() {
   return (
     <section
       id="countdown"
-      className="relative px-4 py-14 sm:py-20 text-center"
+      className="relative bg-beige/75 px-4 py-14 sm:py-20 text-center border-y border-[rgba(140,115,83,0.18)]"
       aria-label="Wedding Countdown"
     >
       <motion.div
@@ -66,16 +66,16 @@ export function CountdownTimer() {
           {units.map((unit, idx) => (
             <React.Fragment key={unit.label}>
               <div className="flex flex-col items-center min-w-[58px] sm:min-w-[72px]">
-                <span className="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-ivory tabular-nums">
+                <span className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-ink tabular-nums">
                   {unit.value}
                 </span>
-                <span className="mt-1.5 font-serif text-xs sm:text-sm text-stone">
+                <span className="mt-1.5 font-serif text-xs sm:text-sm text-ink-muted font-medium">
                   {unit.label}
                 </span>
               </div>
               {idx < units.length - 1 && (
                 <span
-                  className="font-serif text-3xl sm:text-4xl text-gold/70 leading-none pt-1"
+                  className="font-serif text-3xl sm:text-4xl text-gold leading-none pt-1"
                   aria-hidden="true"
                 >
                   :
@@ -85,8 +85,8 @@ export function CountdownTimer() {
           ))}
         </div>
 
-        <p className="mt-9 sm:mt-10 font-serif italic text-[18px] sm:text-[21px] leading-relaxed text-gold-light/90">
-          until the Wedding, on Monday, 25 January
+        <p className="mt-9 sm:mt-10 font-serif italic text-[18px] sm:text-[21px] leading-relaxed text-ink">
+          Until the Wedding, on Monday, 25 January
         </p>
       </motion.div>
     </section>

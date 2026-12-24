@@ -2,8 +2,9 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { CalendarPlus, Sparkles } from "lucide-react";
+import { CalendarPlus } from "lucide-react";
 import { FloralDivider } from "@/components/ornaments/FloralDivider";
+import { IslamicStarPattern } from "@/components/ornaments/IslamicStarPattern";
 import { downloadCalendarEvent } from "@/lib/calendar";
 import { WEDDING_FUNCTIONS } from "@/lib/wedding-data";
 
@@ -27,16 +28,16 @@ function ScratchCard({ value, label }: ScratchCardProps) {
     const height = canvas.height;
 
     const grad = ctx.createLinearGradient(0, 0, width, height);
-    grad.addColorStop(0, "#E8CE85");
-    grad.addColorStop(0.35, "#D1AE5E");
-    grad.addColorStop(0.7, "#F0DA98");
-    grad.addColorStop(1, "#A9843E");
+    grad.addColorStop(0, "#E4CFA0");
+    grad.addColorStop(0.38, "#C7A66B");
+    grad.addColorStop(0.72, "#DEC58D");
+    grad.addColorStop(1, "#9E8052");
 
     ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+    ctx.strokeStyle = "rgba(255, 250, 240, 0.22)";
     ctx.lineWidth = 1;
     for (let y = 8; y < height; y += 10) {
       ctx.beginPath();
@@ -47,14 +48,18 @@ function ScratchCard({ value, label }: ScratchCardProps) {
 
     const cx = width / 2;
     const cy = height / 2;
-    ctx.fillStyle = "rgba(255, 250, 232, 0.85)";
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = "rgba(73, 59, 46, 0.35)";
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(-11, -11, 22, 22);
+    ctx.rotate(Math.PI / 4);
+    ctx.strokeRect(-11, -11, 22, 22);
+    ctx.fillStyle = "rgba(245, 239, 228, 0.85)";
     ctx.beginPath();
-    ctx.moveTo(cx, cy - 11);
-    ctx.quadraticCurveTo(cx + 2, cy - 2, cx + 11, cy);
-    ctx.quadraticCurveTo(cx + 2, cy + 2, cx, cy + 11);
-    ctx.quadraticCurveTo(cx - 2, cy + 2, cx - 11, cy);
-    ctx.quadraticCurveTo(cx - 2, cy - 2, cx, cy - 11);
+    ctx.arc(0, 0, 3.5, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
   }, []);
 
   const scratchAt = (clientX: number, clientY: number) => {
@@ -86,10 +91,15 @@ function ScratchCard({ value, label }: ScratchCardProps) {
 
   return (
     <div className="flex flex-col items-center gap-2.5">
-      <div className="relative h-32 w-24 sm:h-36 sm:w-28 overflow-hidden rounded-xl border border-gold/40 bg-obsidian-elevated shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+      <div className="relative h-32 w-24 sm:h-36 sm:w-28 overflow-hidden rounded-xl border border-[rgba(140,115,83,0.45)] bg-cream shadow-[0_8px_22px_rgba(73,59,46,0.12)]">
+        {/* Subtle inner Islamic geometric border */}
+        <div
+          className="pointer-events-none absolute inset-1.5 rounded-lg border border-[rgba(185,154,104,0.35)]"
+          aria-hidden="true"
+        />
         <div className="flex h-full w-full items-center justify-center px-2 text-center select-none">
           <span
-            className={`font-serif font-medium text-ivory ${
+            className={`font-serif font-semibold text-ink ${
               value.length > 4 ? "text-xl sm:text-2xl" : "text-3xl sm:text-4xl"
             }`}
           >
@@ -126,7 +136,7 @@ function ScratchCard({ value, label }: ScratchCardProps) {
         />
       </div>
 
-      <span className="font-sans text-[11px] uppercase tracking-[0.22em] text-stone">
+      <span className="font-sans text-[11px] uppercase tracking-[0.22em] text-ink-muted font-medium">
         {label}
       </span>
     </div>
@@ -139,7 +149,7 @@ export function ScratchDateReveal() {
   return (
     <section
       id="the-date"
-      className="relative px-4 py-16 sm:py-24 text-center"
+      className="relative bg-soft-ivory/65 px-4 py-16 sm:py-24 text-center border-y border-[rgba(140,115,83,0.18)]"
       aria-label="The Date"
     >
       <motion.div
@@ -154,10 +164,10 @@ export function ScratchDateReveal() {
         </h2>
         <FloralDivider />
 
-        <p className="mt-4 mb-7 inline-flex items-center gap-2 font-serif italic text-sm sm:text-base text-stone">
-          <Sparkles className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
+        <p className="mt-4 mb-7 inline-flex items-center gap-2.5 font-serif italic text-sm sm:text-base text-ink-muted">
+          <IslamicStarPattern size={14} />
           Scratch to reveal the date
-          <Sparkles className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
+          <IslamicStarPattern size={14} />
         </p>
 
         <div className="flex items-center justify-center gap-3.5 sm:gap-5">
@@ -167,13 +177,13 @@ export function ScratchDateReveal() {
         </div>
 
         <div className="mt-8 space-y-2">
-          <p className="font-serif text-base sm:text-lg text-ivory/90">
-            Monday, at 7:00 pm
+          <p className="font-serif text-base sm:text-lg text-ink font-medium">
+            Monday, 25 January 2027 &bull; 7:00 pm
           </p>
           <button
             type="button"
             onClick={() => downloadCalendarEvent(weddingEvent)}
-            className="inline-flex items-center gap-1.5 font-serif text-sm text-gold-light underline decoration-gold/50 underline-offset-4 hover:text-ivory transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 rounded px-2 py-1"
+            className="inline-flex items-center gap-1.5 font-serif text-sm text-bronze underline decoration-gold/60 underline-offset-4 hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 rounded px-2 py-1"
           >
             <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
             Add to calendar
