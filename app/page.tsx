@@ -2,6 +2,7 @@ import { CinematicOpening } from "@/components/sections/CinematicOpening";
 import { ScratchDateReveal } from "@/components/sections/ScratchDateReveal";
 import { WeddingInvitation } from "@/components/sections/WeddingInvitation";
 import { CelebrationsTimeline } from "@/components/sections/CelebrationsTimeline";
+import { VenuesSection } from "@/components/sections/VenuesSection";
 import { CountdownTimer } from "@/components/sections/CountdownTimer";
 import { DressCodeSection } from "@/components/sections/DressCodeSection";
 import { RsvpForm } from "@/components/sections/RsvpForm";
@@ -14,6 +15,7 @@ export default function Home() {
       <ScratchDateReveal />
       <WeddingInvitation />
       <CelebrationsTimeline />
+      <VenuesSection />
       <CountdownTimer />
       <DressCodeSection />
       <RsvpForm />

@@ -1,3 +1,10 @@
+export interface VenueInfo {
+  name: string;
+  address: string;
+  mapsUrl: string;
+  embedUrl: string;
+}
+
 export interface WeddingFunction {
   id: "haldi" | "mehendi" | "sangeet" | "wedding" | "reception";
   name: string;
@@ -10,6 +17,7 @@ export interface WeddingFunction {
   image: string;
   dressCode: string;
   swatches: [string, string, string];
+  venue?: VenueInfo;
 }
 
 export const WEDDING_COUPLE = {
@@ -75,6 +83,13 @@ export const WEDDING_FUNCTIONS: WeddingFunction[] = [
     image: "/images/fn-wedding.jpg",
     dressCode: "Traditional Indian, in any colour you love",
     swatches: ["#A82433", "#E87A54", "#F2DEC0"],
+    venue: {
+      name: "Motiwala Multi Purpose Hall",
+      address: "New Rangraj Nagar, Solapur, Maharashtra 413005",
+      mapsUrl: "https://maps.app.goo.gl/CvcT6EcBZT31wqsz7",
+      embedUrl:
+        "https://maps.google.com/maps?q=17.6858983,75.9366754&z=16&output=embed",
+    },
   },
   {
     id: "reception",
@@ -88,6 +103,14 @@ export const WEDDING_FUNCTIONS: WeddingFunction[] = [
     image: "/images/fn-reception.jpg",
     dressCode: "Evening wear, sherwanis, suits, sarees and gowns",
     swatches: ["#3B5875", "#D4AF37", "#EFECE4"],
+    venue: {
+      name: "Royal Palm - Events & Banquet Hall",
+      address:
+        "Hotgi Road, Industrial Estate, Sainath Nagar, Solapur, Maharashtra 413003",
+      mapsUrl: "https://maps.app.goo.gl/VRxBKiCsNitQ4LLV7",
+      embedUrl:
+        "https://maps.google.com/maps?q=17.640802,75.9173014&z=16&output=embed",
+    },
   },
 ];
 

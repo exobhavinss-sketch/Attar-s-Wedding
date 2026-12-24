@@ -6,11 +6,14 @@ function toIcsUtc(isoString: string): string {
 }
 
 export function downloadCalendarEvent(
-  event: Pick<WeddingFunction, "id" | "name" | "startIso" | "endIso" | "dressCode">
+  event: Pick<WeddingFunction, "id" | "name" | "startIso" | "endIso" | "dressCode" | "venue">
 ) {
   const title = `${WEDDING_COUPLE.groom} & ${WEDDING_COUPLE.bride} — ${event.name}`;
   const description = `Wedding Celebration: ${event.name}. Dress code: ${event.dressCode}`;
   const uid = `${event.id}-mk-wedding-2027@attarswedding`;
+  const locationLine = event.venue
+    ? `LOCATION:${event.venue.name}, ${event.venue.address}`
+    : null;
 
   const icsContent = [
     "BEGIN:VCALENDAR",
@@ -24,6 +27,7 @@ export function downloadCalendarEvent(
     `DTSTART:${toIcsUtc(event.startIso)}`,
     `DTEND:${toIcsUtc(event.endIso)}`,
     `SUMMARY:${title}`,
+    ...(locationLine ? [locationLine] : []),
     `DESCRIPTION:${description}`,
     "END:VEVENT",
     "END:VCALENDAR",
