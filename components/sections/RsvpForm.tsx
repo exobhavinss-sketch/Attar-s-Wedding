@@ -1,0 +1,255 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { CheckCircle2, Loader2, MessageCircle, Minus, Plus } from "lucide-react";
+import { FloralDivider } from "@/components/ornaments/FloralDivider";
+import { WEDDING_FUNCTIONS } from "@/lib/wedding-data";
+import { buildWhatsAppUrl, RsvpCounts } from "@/lib/whatsapp";
+
+const INITIAL_COUNTS: RsvpCounts = {
+  haldi: 1,
+  mehendi: 1,
+  sangeet: 1,
+  wedding: 1,
+  reception: 1,
+};
+
+export function RsvpForm() {
+  const [guestName, setGuestName] = useState("");
+  const [counts, setCounts] = useState<RsvpCounts>(INITIAL_COUNTS);
+  const [honeypot, setHoneypot] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [whatsappFallbackUrl, setWhatsappFallbackUrl] = useState<string | null>(null);
+  const [submittedName, setSubmittedName] = useState<string | null>(null);
+  const startedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    startedAtRef.current = Date.now();
+  }, []);
+
+  const updateCount = (fnId: keyof RsvpCounts, delta: number) => {
+    setCounts((prev) => {
+      const next = Math.max(0, Math.min(20, prev[fnId] + delta));
+      return { ...prev, [fnId]: next };
+    });
+    if (errorMessage) setErrorMessage(null);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+    setWhatsappFallbackUrl(null);
+
+    const trimmedName = guestName.trim();
+    if (trimmedName.length < 2) {
+      setErrorMessage("Please enter your name so we know who is joining us.");
+      return;
+    }
+
+    const totalGuests = Object.values(counts).reduce((sum, n) => sum + n, 0);
+    if (totalGuests < 1) {
+      setErrorMessage("Please select at least 1 guest for at least one function.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          guestName: trimmedName,
+          counts,
+          website: honeypot,
+          startedAt: startedAtRef.current,
+        }),
+      });
+
+      const data = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        whatsappNumber?: string;
+      };
+
+      if (!res.ok || !data.ok) {
+        setErrorMessage(data.error ?? "Unable to save RSVP. Please try again.");
+        return;
+      }
+
+      const recipient = data.whatsappNumber ?? "919XXXXXXXXX";
+      const waUrl = buildWhatsAppUrl(recipient, trimmedName, counts);
+      setSubmittedName(trimmedName);
+      setWhatsappFallbackUrl(waUrl);
+
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    } catch {
+      setErrorMessage("Network error while saving your RSVP. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <section
+      id="rsvp"
+      className="relative px-4 py-16 sm:py-24"
+      aria-label="RSVP"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8 }}
+        className="mx-auto max-w-[440px]"
+      >
+        <div className="text-center mb-10">
+          <h2 className="font-script text-4xl sm:text-5xl text-gold-gradient">
+            Will you join us?
+          </h2>
+          <FloralDivider />
+        </div>
+
+        <form onSubmit={handleSubmit} noValidate className="space-y-6">
+          <input
+            type="text"
+            name="website"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
+
+          <div>
+            <label
+              htmlFor="guest-name"
+              className="block font-sans text-[11px] uppercase tracking-[0.22em] text-stone mb-2.5"
+            >
+              Your Name
+            </label>
+            <input
+              id="guest-name"
+              type="text"
+              required
+              maxLength={100}
+              value={guestName}
+              onChange={(e) => {
+                setGuestName(e.target.value);
+                if (errorMessage) setErrorMessage(null);
+              }}
+              placeholder="e.g. Shreya Sharma"
+              className="w-full rounded-xl border border-gold/25 bg-obsidian-elevated/90 px-4 py-3.5 font-serif text-base text-ivory placeholder:text-stone/50 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold/60 transition-colors"
+            />
+          </div>
+
+          <div className="divide-y divide-gold/15 border-t border-b border-gold/15">
+            {WEDDING_FUNCTIONS.map((fn) => {
+              const value = counts[fn.id];
+              return (
+                <div
+                  key={fn.id}
+                  className="flex items-center justify-between gap-4 py-3.5"
+                >
+                  <div>
+                    <p className="font-serif text-lg text-ivory">{fn.name}</p>
+                    <p className="font-sans text-[11px] text-stone">
+                      {fn.shortDate}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-3.5">
+                    <button
+                      type="button"
+                      onClick={() => updateCount(fn.id, -1)}
+                      disabled={value <= 0 || isSubmitting}
+                      aria-label={`Decrease guests for ${fn.name}`}
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/30 bg-obsidian text-ivory/85 hover:border-gold hover:text-gold-light disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+                    >
+                      <Minus className="h-3.5 w-3.5" />
+                    </button>
+
+                    <span
+                      className="w-5 text-center font-serif text-lg tabular-nums text-ivory"
+                      aria-live="polite"
+                    >
+                      {value}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => updateCount(fn.id, 1)}
+                      disabled={value >= 20 || isSubmitting}
+                      aria-label={`Increase guests for ${fn.name}`}
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/30 bg-obsidian text-ivory/85 hover:border-gold hover:text-gold-light disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {errorMessage && (
+            <div
+              role="alert"
+              className="rounded-xl border border-red-400/30 bg-red-950/35 px-4 py-3 font-serif text-sm text-red-200 text-center"
+            >
+              {errorMessage}
+            </div>
+          )}
+
+          {submittedName && whatsappFallbackUrl && (
+            <div
+              role="status"
+              className="rounded-xl border border-gold/35 bg-obsidian-elevated px-4 py-3.5 text-center space-y-2"
+            >
+              <p className="inline-flex items-center justify-center gap-2 font-serif text-sm sm:text-base text-gold-light">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                Thank you, {submittedName}! Your RSVP has been recorded.
+              </p>
+              <div>
+                <a
+                  href={whatsappFallbackUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-serif text-xs sm:text-sm text-ivory underline decoration-gold/60 underline-offset-4 hover:text-gold-light"
+                >
+                  Tap here if WhatsApp didn&apos;t open automatically
+                </a>
+              </div>
+            </div>
+          )}
+
+          <div className="pt-2 flex flex-col items-center">
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="inline-flex w-full max-w-[280px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-b from-[#9B7F46] to-[#7D6333] px-7 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-ivory shadow-[0_6px_24px_rgba(0,0,0,0.5)] hover:from-[#AD8E50] hover:to-[#8B6F3A] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Saving RSVP...
+                </>
+              ) : (
+                <>
+                  <MessageCircle className="h-4 w-4" />
+                  Send on WhatsApp
+                </>
+              )}
+            </button>
+
+            <p className="mt-4 max-w-[280px] text-center font-serif italic text-xs sm:text-sm text-stone/85 leading-relaxed">
+              This opens WhatsApp with your reply written out. Nothing is sent
+              until you press send.
+            </p>
+          </div>
+        </form>
+      </motion.div>
+    </section>
+  );
+}
