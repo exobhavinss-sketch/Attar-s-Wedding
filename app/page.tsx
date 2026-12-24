@@ -1,12 +1,14 @@
-import { CinematicOpening } from "@/components/sections/CinematicOpening";
-import { ScratchDateReveal } from "@/components/sections/ScratchDateReveal";
-import { WeddingInvitation } from "@/components/sections/WeddingInvitation";
-import { CelebrationsTimeline } from "@/components/sections/CelebrationsTimeline";
-import { VenuesSection } from "@/components/sections/VenuesSection";
-import { CountdownTimer } from "@/components/sections/CountdownTimer";
-import { DressCodeSection } from "@/components/sections/DressCodeSection";
-import { RsvpForm } from "@/components/sections/RsvpForm";
-import { FooterSection } from "@/components/sections/FooterSection";
+import {
+  CelebrationsTimeline,
+  CinematicOpening,
+  CountdownTimer,
+  DressCodeSection,
+  FooterSection,
+  RsvpForm,
+  ScratchDateReveal,
+  VenuesSection,
+  WeddingInvitation,
+} from "@/components/sections";
 
 export default function Home() {
   return (

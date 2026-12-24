@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="./favicon-512.png" alt="KM Monogram Logo" width="112" />
+  <img src="./public/brand/favicon-512.png" alt="MK Monogram Logo" width="112" />
 </p>
 
-<h1 align="center">Attar's Wedding — Khatija &amp; Md Gaus</h1>
+<h1 align="center">Attar's Wedding — Md Gaus &amp; Khatija</h1>
 
 <p align="center">
-  Luxury, cinematic digital wedding invitation and RSVP web application for <strong>Khatija &amp; Md Gaus</strong> (monogram: <strong>KM</strong>), celebrating <strong>23–26 January 2027</strong>.
+  Luxury, cinematic digital wedding invitation and RSVP web application for <strong>Md Gaus &amp; Khatija</strong> (monogram: <strong>MK</strong>), celebrating <strong>23–26 January 2027</strong>.
 </p>
 
-![Khatija & Md Gaus Wedding Banner](./banner-1920x640.png)
+![Md Gaus & Khatija Wedding Banner](./public/brand/banner-1920x640.png)
 
 ### Social Share Preview
 
-![Khatija & Md Gaus Wedding Share Preview](./share-image-1200x630.png)
+![Md Gaus & Khatija Wedding Share Preview](./public/brand/share-image-1200x630.png)
 
 ---
 
@@ -63,26 +63,30 @@
 │   └── page.tsx                         # Main wedding invitation page
 ├── components/
 │   ├── ornaments/
+│   │   ├── index.ts                     # Barrel exports for ornamental SVG components
 │   │   ├── FloralDivider.tsx            # Symmetrical gold lotus & vine divider
-│   │   ├── MonogramSeal.tsx             # Circular "KM • KHATIJA & MD GAUS • 25 JAN 2027" seal
+│   │   ├── MonogramSeal.tsx             # Circular "MD GAUS & KHATIJA • 25 JAN 2027" seal
 │   │   └── MughalArchFrame.tsx          # Pointed double-line Mughal arch frame
 │   └── sections/
+│       ├── index.ts                     # Barrel exports for page sections
 │       ├── CinematicOpening.tsx         # Tap-to-light diya & warm candlelight reveal
 │       ├── ScratchDateReveal.tsx        # Canvas gold-foil scratch cards + .ics export
 │       ├── WeddingInvitation.tsx        # Framed invitation card
 │       ├── CelebrationsTimeline.tsx     # Alternating 5-event timeline + .ics downloads
+│       ├── VenuesSection.tsx            # Wedding & Reception Google Maps venue cards
 │       ├── CountdownTimer.tsx           # Live Days:Hours:Minutes:Seconds countdown
 │       ├── DressCodeSection.tsx         # Attire illustration & colour swatches
 │       ├── RsvpForm.tsx                 # Guest name, 5 steppers, Supabase + WhatsApp
-│       └── FooterSection.tsx            # Ornamental footer with KM seal
+│       └── FooterSection.tsx            # Ornamental footer with MK seal
 ├── lib/
 │   ├── calendar.ts                      # .ics calendar event generator
 │   ├── supabase-admin.ts                # Server-only Supabase client (service_role)
-│   ├── wedding-data.ts                  # Couple details, 5 functions & dress code swatches
+│   ├── wedding-data.ts                  # Couple details, 5 functions, venues & swatches
 │   └── whatsapp.ts                      # Pre-filled WhatsApp confirmation URL builder
 ├── public/
-│   ├── images/                          # Optimized Mughal arch & ceremony illustrations
-│   └── share-image-1200x630.png         # Social share preview image
+│   ├── brand/                           # Logo, banner, touch icon & OG share image
+│   └── images/                          # Optimized Mughal arch & ceremony illustrations
+├── references/                          # Reference video & wedding detail PDFs
 └── supabase/
     ├── config.toml                      # Supabase CLI configuration
     └── migrations/

@@ -54,7 +54,7 @@ export const metadata: Metadata = {
       "Together with our families, we invite you to our wedding on Monday, 25 January 2027 at 7:00 PM.",
     images: [
       {
-        url: "/share-image-1200x630.png",
+        url: "/brand/share-image-1200x630.png",
         width: 1200,
         height: 630,
         alt: "Md Gaus & Khatija — Wedding Invitation",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title: "Md Gaus & Khatija — Wedding Invitation",
     description:
       "Together with our families, we invite you to our wedding on Monday, 25 January 2027 at 7:00 PM.",
-    images: ["/share-image-1200x630.png"],
+    images: ["/brand/share-image-1200x630.png"],
   },
 };
 
