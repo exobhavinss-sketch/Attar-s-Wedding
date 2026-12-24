@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { FloralDivider } from "@/components/ornaments/FloralDivider";
 import { MughalArchFrame } from "@/components/ornaments/MughalArchFrame";
 import { MonogramSeal } from "@/components/ornaments/MonogramSeal";
 import { WEDDING_COUPLE } from "@/lib/wedding-data";
@@ -21,32 +22,34 @@ export function WeddingInvitation() {
       >
         <MughalArchFrame>
           <div className="flex flex-col items-center">
-            <MonogramSeal size={100} className="mb-8" />
+            <MonogramSeal size={108} className="mb-6" />
 
-            <p className="max-w-[260px] font-serif text-base sm:text-lg leading-relaxed text-ivory/90 mb-8">
+            <p className="max-w-[270px] font-serif text-base sm:text-lg leading-relaxed text-ivory/95 mb-7">
               Together with our families,
               <br />
-              we invite you to our wedding
+              we invite you to celebrate our wedding.
             </p>
 
             <h2 className="font-script text-5xl sm:text-[56px] leading-[1.08] text-gold-gradient">
               {WEDDING_COUPLE.groom}
             </h2>
 
-            <span className="my-2 font-serif italic text-base sm:text-lg text-stone">
-              with
+            <span className="my-2 font-serif italic text-xl text-gold-light/90">
+              &amp;
             </span>
 
-            <h2 className="font-script text-5xl sm:text-[56px] leading-[1.08] text-gold-gradient mb-9">
+            <h2 className="font-script text-5xl sm:text-[56px] leading-[1.08] text-gold-gradient mb-6">
               {WEDDING_COUPLE.bride}
             </h2>
 
-            <div className="space-y-1">
-              <p className="font-serif text-base sm:text-lg tracking-wide text-ivory/90">
+            <FloralDivider className="mb-6 max-w-[200px]" />
+
+            <div className="space-y-1.5">
+              <p className="font-serif text-base sm:text-lg tracking-wide text-ivory/95">
                 {WEDDING_COUPLE.mainDateLabel}
               </p>
-              <p className="font-serif text-sm tracking-widest uppercase text-gold-light/80">
-                {WEDDING_COUPLE.mainTimeLabel}
+              <p className="font-sans text-xs sm:text-sm tracking-[0.22em] uppercase text-gold-light/85">
+                7:00 PM
               </p>
             </div>
           </div>

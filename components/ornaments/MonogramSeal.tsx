@@ -39,26 +39,62 @@ export function MonogramSeal({ size = 104, className = "" }: MonogramSealProps) 
           cx="60"
           cy="60"
           r="56"
-          fill="#121015"
-          fillOpacity="0.85"
+          fill="#071B17"
+          fillOpacity="0.92"
           stroke={`url(#${pathId}-gold)`}
-          strokeWidth="1.2"
+          strokeWidth="1.25"
         />
+        <circle
+          cx="60"
+          cy="60"
+          r="53.5"
+          fill="none"
+          stroke="#D6B66E"
+          strokeOpacity="0.24"
+          strokeWidth="0.6"
+        />
+
+        {/* Inner 8-pointed Islamic Khatam geometric star framing the MK monogram */}
+        <g opacity="0.34">
+          <rect
+            x="38"
+            y="38"
+            width="44"
+            height="44"
+            fill="#103B32"
+            fillOpacity="0.45"
+            stroke="#D6B66E"
+            strokeWidth="0.7"
+          />
+          <rect
+            x="38"
+            y="38"
+            width="44"
+            height="44"
+            transform="rotate(45 60 60)"
+            fill="#103B32"
+            fillOpacity="0.45"
+            stroke="#D6B66E"
+            strokeWidth="0.7"
+          />
+        </g>
+
         {/* Inner hairline ring */}
         <circle
           cx="60"
           cy="60"
           r="33"
-          fill="none"
-          stroke="#C9A45C"
-          strokeOpacity="0.45"
-          strokeWidth="0.75"
+          fill="#103B32"
+          fillOpacity="0.35"
+          stroke="#D6B66E"
+          strokeOpacity="0.55"
+          strokeWidth="0.8"
         />
 
-        {/* Circular perimeter text spanning ~315 degrees */}
+        {/* Circular perimeter text spanning ~310 degrees (86% of circumference) */}
         <text
-          fill="#E5C67A"
-          fillOpacity="0.9"
+          fill="#E5CC8E"
+          fillOpacity="0.94"
           fontSize="7.2"
           fontWeight="500"
           fontFamily="var(--font-sans), sans-serif"
@@ -73,8 +109,19 @@ export function MonogramSeal({ size = 104, className = "" }: MonogramSealProps) 
           </textPath>
         </text>
 
-        {/* Symmetrical bottom separator dot at 6 o'clock */}
-        <circle cx="60" cy="100.5" r="1.15" fill="#E5C67A" fillOpacity="0.85" />
+        {/* Symmetrical 8-pointed mini star separator at 6 o'clock */}
+        <g transform="translate(60, 100.5)">
+          <rect x="-1.6" y="-1.6" width="3.2" height="3.2" fill="#E5CC8E" fillOpacity="0.85" />
+          <rect
+            x="-1.6"
+            y="-1.6"
+            width="3.2"
+            height="3.2"
+            transform="rotate(45)"
+            fill="#E5CC8E"
+            fillOpacity="0.85"
+          />
+        </g>
 
         {/* Centered MK monogram */}
         <text
@@ -85,8 +132,8 @@ export function MonogramSeal({ size = 104, className = "" }: MonogramSealProps) 
           fill={`url(#${pathId}-gold)`}
           fontSize="26"
           fontFamily="var(--font-serif), Georgia, serif"
-          fontWeight="500"
-          letterSpacing="1"
+          fontWeight="600"
+          letterSpacing="1.2"
         >
           {WEDDING_COUPLE.monogram}
         </text>
