@@ -140,9 +140,9 @@ export function CinematicOpening({ onLampLit }: CinematicOpeningProps) {
                 Welcome to the wedding of
               </p>
               <h1 className="font-script text-5xl sm:text-[54px] leading-[1.08] text-gold-gradient">
-                {WEDDING_COUPLE.bride}
-                <span className="block text-3xl sm:text-4xl my-0.5">&amp;</span>
                 {WEDDING_COUPLE.groom}
+                <span className="block text-3xl sm:text-4xl my-0.5">&amp;</span>
+                {WEDDING_COUPLE.bride}
               </h1>
               <FloralDivider className="mt-4 max-w-[200px]" />
             </motion.div>

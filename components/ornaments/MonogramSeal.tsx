@@ -13,7 +13,7 @@ export function MonogramSeal({ size = 104, className = "" }: MonogramSealProps) 
     <div
       className={`inline-flex items-center justify-center ${className}`}
       style={{ width: size, height: size }}
-      aria-label={`${WEDDING_COUPLE.bride} & ${WEDDING_COUPLE.groom} Monogram`}
+      aria-label={`${WEDDING_COUPLE.groom} & ${WEDDING_COUPLE.bride} Monogram`}
     >
       <svg
         viewBox="0 0 120 120"
@@ -66,7 +66,7 @@ export function MonogramSeal({ size = 104, className = "" }: MonogramSealProps) 
           </textPath>
         </text>
 
-        {/* Centered KM monogram */}
+        {/* Centered MK monogram */}
         <text
           x="60"
           y="68"

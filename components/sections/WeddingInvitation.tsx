@@ -30,7 +30,7 @@ export function WeddingInvitation() {
             </p>
 
             <h2 className="font-script text-5xl sm:text-[56px] leading-[1.08] text-gold-gradient">
-              {WEDDING_COUPLE.bride}
+              {WEDDING_COUPLE.groom}
             </h2>
 
             <span className="my-2 font-serif italic text-base sm:text-lg text-stone">
@@ -38,7 +38,7 @@ export function WeddingInvitation() {
             </span>
 
             <h2 className="font-script text-5xl sm:text-[56px] leading-[1.08] text-gold-gradient mb-9">
-              {WEDDING_COUPLE.groom}
+              {WEDDING_COUPLE.bride}
             </h2>
 
             <div className="space-y-1">

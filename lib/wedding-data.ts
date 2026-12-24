@@ -15,12 +15,12 @@ export interface WeddingFunction {
 export const WEDDING_COUPLE = {
   bride: "Khatija",
   groom: "Md Gaus",
-  monogram: "KM",
+  monogram: "MK",
   tagline: "Together with our families, we invite you to our wedding",
   mainDateLabel: "Monday, 25 January 2027",
   mainTimeLabel: "7:00 pm",
   mainDateIso: "2027-01-25T19:00:00+05:30",
-  sealRingText: "KHATIJA & MD GAUS • 25 JAN 2027 •",
+  sealRingText: "MD GAUS & KHATIJA • 25 JAN 2027 •",
 } as const;
 
 export const WEDDING_FUNCTIONS: WeddingFunction[] = [

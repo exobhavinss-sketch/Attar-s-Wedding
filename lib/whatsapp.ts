@@ -11,7 +11,7 @@ export interface RsvpCounts {
 export function buildWhatsAppMessage(guestName: string, counts: RsvpCounts): string {
   const lines = [
     `Assalamu Alaikum / Namaste!`,
-    `RSVP for ${WEDDING_COUPLE.bride} & ${WEDDING_COUPLE.groom}'s Wedding`,
+    `RSVP for ${WEDDING_COUPLE.groom} & ${WEDDING_COUPLE.bride}'s Wedding`,
     ``,
     `Guest Name: ${guestName.trim()}`,
     ``,

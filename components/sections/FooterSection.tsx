@@ -22,7 +22,7 @@ export function FooterSection() {
         <FloralDivider className="mb-8" />
         <MonogramSeal size={108} className="mb-6" />
         <p className="font-script text-4xl sm:text-5xl text-gold-gradient">
-          {WEDDING_COUPLE.bride} &amp; {WEDDING_COUPLE.groom}
+          {WEDDING_COUPLE.groom} &amp; {WEDDING_COUPLE.bride}
         </p>
         <p className="mt-3 font-sans text-[11px] uppercase tracking-[0.24em] text-stone">
           23 – 26 January 2027

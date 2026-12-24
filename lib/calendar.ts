@@ -8,14 +8,14 @@ function toIcsUtc(isoString: string): string {
 export function downloadCalendarEvent(
   event: Pick<WeddingFunction, "id" | "name" | "startIso" | "endIso" | "dressCode">
 ) {
-  const title = `${WEDDING_COUPLE.bride} & ${WEDDING_COUPLE.groom} — ${event.name}`;
+  const title = `${WEDDING_COUPLE.groom} & ${WEDDING_COUPLE.bride} — ${event.name}`;
   const description = `Wedding Celebration: ${event.name}. Dress code: ${event.dressCode}`;
-  const uid = `${event.id}-km-wedding-2027@attarswedding`;
+  const uid = `${event.id}-mk-wedding-2027@attarswedding`;
 
   const icsContent = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Khatija & Md Gaus//Wedding Invitation//EN",
+    "PRODID:-//Md Gaus & Khatija//Wedding Invitation//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
@@ -33,7 +33,7 @@ export function downloadCalendarEvent(
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `khatija-md-gaus-${event.id}.ics`;
+  link.download = `md-gaus-khatija-${event.id}.ics`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

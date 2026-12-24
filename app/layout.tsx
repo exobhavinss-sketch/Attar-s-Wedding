@@ -41,7 +41,7 @@ function getMetadataBase(): URL {
 
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
-  title: "Khatija & Md Gaus — Wedding Invitation",
+  title: "Md Gaus & Khatija — Wedding Invitation",
   description:
     "Together with our families, we invite you to our wedding on Monday, 25 January 2027 at 7:00 PM.",
   icons: {
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "Khatija & Md Gaus — Wedding Invitation",
+    title: "Md Gaus & Khatija — Wedding Invitation",
     description:
       "Together with our families, we invite you to our wedding on Monday, 25 January 2027 at 7:00 PM.",
     images: [
@@ -57,13 +57,13 @@ export const metadata: Metadata = {
         url: "/share-image-1200x630.png",
         width: 1200,
         height: 630,
-        alt: "Khatija & Md Gaus — Wedding Invitation",
+        alt: "Md Gaus & Khatija — Wedding Invitation",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Khatija & Md Gaus — Wedding Invitation",
+    title: "Md Gaus & Khatija — Wedding Invitation",
     description:
       "Together with our families, we invite you to our wedding on Monday, 25 January 2027 at 7:00 PM.",
     images: ["/share-image-1200x630.png"],
