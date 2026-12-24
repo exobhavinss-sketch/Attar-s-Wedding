@@ -22,7 +22,9 @@ export interface WeddingFunction {
 
 export const WEDDING_COUPLE = {
   bride: "Khatija",
+  brideFather: "Ashpak Attar",
   groom: "Md Gaus",
+  groomFather: "Sameer Attar",
   monogram: "MK",
   tagline: "Together with our families, we invite you to our wedding",
   mainDateLabel: "Monday, 25 January 2027",
