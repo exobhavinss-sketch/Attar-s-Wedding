@@ -220,22 +220,25 @@ export function CinematicOpening({ onLanternLit }: CinematicOpeningProps) {
         </AnimatePresence>
 
         <div className="absolute inset-x-0 bottom-[5.5%] z-30 flex justify-center px-6">
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             {!isLit ? (
-              <motion.p
+              <motion.button
                 key="tap-prompt"
-                initial={{ opacity: 0 }}
-                animate={
-                  prefersReducedMotion ? { opacity: 0.95 } : { opacity: [0.65, 1, 0.65] }
-                }
-                exit={{ opacity: 0, y: 8 }}
-                transition={{
-                  opacity: { duration: 2.4, repeat: Infinity, ease: "easeInOut" },
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleIlluminate();
                 }}
-                className="rounded-full bg-soft-ivory/85 px-5 py-1.5 font-serif italic text-base sm:text-lg tracking-wide text-ink border border-[rgba(140,115,83,0.3)] shadow-sm backdrop-blur-[2px]"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, y: 4 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                className="cursor-pointer rounded-full bg-soft-ivory/85 px-5 py-1.5 font-serif italic text-base sm:text-lg tracking-wide text-ink border border-[rgba(140,115,83,0.3)] shadow-sm backdrop-blur-[2px] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
               >
-                Tap to illuminate
-              </motion.p>
+                <span className={prefersReducedMotion ? "opacity-95" : "animate-pulse"}>
+                  Tap to illuminate
+                </span>
+              </motion.button>
             ) : (
               <motion.button
                 key="scroll-prompt"
