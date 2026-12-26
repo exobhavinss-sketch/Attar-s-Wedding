@@ -25,7 +25,7 @@ export function FooterSection() {
           {WEDDING_COUPLE.groom} &amp; {WEDDING_COUPLE.bride}
         </p>
         <p className="mt-3 font-sans text-[11px] uppercase tracking-[0.24em] text-ink-muted font-medium">
-          24 – 26 December 2026
+          24 – 26 January 2027
         </p>
         <p className="mt-3 font-serif italic text-sm text-ink-muted">
           We look forward to celebrating with your presence and prayers.

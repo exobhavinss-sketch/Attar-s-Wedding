@@ -89,8 +89,8 @@ export function CountdownTimer() {
 
         <p className="mt-9 sm:mt-10 font-serif italic text-[18px] sm:text-[21px] leading-relaxed text-ink">
           {time?.isPast
-            ? "Nikah celebrations — Friday, 25 December 2026 at 5:00 PM IST"
-            : "Until the Nikah, on Friday, 25 December 2026 at 5:00 PM"}
+            ? "Nikah celebrations — Monday, 25 January 2027 at 5:00 PM IST"
+            : "Until the Nikah, on Monday, 25 January 2027 at 5:00 PM"}
         </p>
       </motion.div>
     </section>

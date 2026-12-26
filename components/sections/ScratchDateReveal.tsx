@@ -171,15 +171,15 @@ export function ScratchDateReveal() {
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 justify-items-center max-w-[440px] mx-auto">
-          <ScratchCard value="Friday" label="Day" />
+          <ScratchCard value="Monday" label="Day" />
           <ScratchCard value="25" label="Date" />
-          <ScratchCard value="December" label="Month" />
-          <ScratchCard value="2026" label="Year" />
+          <ScratchCard value="January" label="Month" />
+          <ScratchCard value="2027" label="Year" />
         </div>
 
         <div className="mt-8 space-y-2">
           <p className="font-serif text-base sm:text-lg text-ink font-medium">
-            Friday, 25 December 2026
+            Monday, 25 January 2027
           </p>
           <button
             type="button"

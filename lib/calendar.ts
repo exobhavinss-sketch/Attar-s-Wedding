@@ -17,7 +17,7 @@ export interface CalendarExportInput {
 }
 
 export function buildIcsContent(input: CalendarExportInput): string {
-  const uid = `${input.id}-mk-wedding-2026@attarswedding`;
+  const uid = `${input.id}-mk-wedding-2027@attarswedding`;
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",

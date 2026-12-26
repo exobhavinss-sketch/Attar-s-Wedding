@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
   title: "Md Gaus & Khatija — Wedding Invitation",
   description:
-    "Together with our families, we invite you to our wedding on Friday, 25 December 2026 (Nikah: 5:00 PM – 6:00 PM).",
+    "Together with our families, we invite you to our wedding on Monday, 25 January 2027 (Nikah: 5:00 PM – 6:00 PM).",
   icons: {
     icon: "/icon.png",
     apple: "/apple-icon.png",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Md Gaus & Khatija — Wedding Invitation",
     description:
-      "Together with our families, we invite you to our wedding on Friday, 25 December 2026 (Nikah: 5:00 PM – 6:00 PM).",
+      "Together with our families, we invite you to our wedding on Monday, 25 January 2027 (Nikah: 5:00 PM – 6:00 PM).",
     images: [
       {
         url: "/brand/share-image-1200x630.png",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Md Gaus & Khatija — Wedding Invitation",
     description:
-      "Together with our families, we invite you to our wedding on Friday, 25 December 2026 (Nikah: 5:00 PM – 6:00 PM).",
+      "Together with our families, we invite you to our wedding on Monday, 25 January 2027 (Nikah: 5:00 PM – 6:00 PM).",
     images: ["/brand/share-image-1200x630.png"],
   },
 };
