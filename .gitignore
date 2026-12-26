@@ -43,3 +43,20 @@ next-env.d.ts
 
 # local reference assets
 Dates.jpeg
+
+# images and videos (except banner, favicon, and logo)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.ico
+*.mp4
+*.mov
+*.webm
+*.avi
+return-gift-stickers/
+!app/icon.png
+!app/apple-icon.png
+!public/brand/
+!public/brand/**
