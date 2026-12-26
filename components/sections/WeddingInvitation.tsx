@@ -75,8 +75,8 @@ export function WeddingInvitation() {
               <p className="font-serif text-base sm:text-lg tracking-wide text-ink font-medium">
                 {WEDDING_COUPLE.mainDateLabel}
               </p>
-              <p className="font-sans text-xs sm:text-sm tracking-[0.22em] uppercase text-bronze font-medium">
-                7:00 PM
+              <p className="font-sans text-xs sm:text-sm tracking-[0.16em] uppercase text-bronze font-medium">
+                {WEDDING_COUPLE.mainTimeLabel}
               </p>
             </div>
           </div>

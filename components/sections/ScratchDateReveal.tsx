@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 import { CalendarPlus } from "lucide-react";
 import { FloralDivider } from "@/components/ornaments/FloralDivider";
 import { IslamicStarPattern } from "@/components/ornaments/IslamicStarPattern";
-import { downloadCalendarEvent } from "@/lib/calendar";
-import { WEDDING_FUNCTIONS } from "@/lib/wedding-data";
+import { downloadTimelineCalendarEvent } from "@/lib/calendar";
+import { TIMELINE_EVENTS } from "@/lib/wedding-data";
 
 interface ScratchCardProps {
   value: string;
@@ -144,7 +144,7 @@ function ScratchCard({ value, label }: ScratchCardProps) {
 }
 
 export function ScratchDateReveal() {
-  const weddingEvent = WEDDING_FUNCTIONS.find((f) => f.id === "wedding")!;
+  const nikahEvent = TIMELINE_EVENTS.find((e) => e.id === "aqd-nikah")!;
 
   return (
     <section
@@ -157,7 +157,7 @@ export function ScratchDateReveal() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="mx-auto max-w-md"
+        className="mx-auto max-w-lg"
       >
         <h2 className="font-script text-4xl sm:text-5xl text-gold-gradient">
           The Date
@@ -170,19 +170,20 @@ export function ScratchDateReveal() {
           <IslamicStarPattern size={14} />
         </p>
 
-        <div className="flex items-center justify-center gap-3.5 sm:gap-5">
-          <ScratchCard value="25" label="Day" />
-          <ScratchCard value="January" label="Month" />
-          <ScratchCard value="2027" label="Year" />
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 justify-items-center max-w-[440px] mx-auto">
+          <ScratchCard value="Friday" label="Day" />
+          <ScratchCard value="25" label="Date" />
+          <ScratchCard value="December" label="Month" />
+          <ScratchCard value="2026" label="Year" />
         </div>
 
         <div className="mt-8 space-y-2">
           <p className="font-serif text-base sm:text-lg text-ink font-medium">
-            Monday, 25 January 2027 &bull; 7:00 pm
+            Friday, 25 December 2026
           </p>
           <button
             type="button"
-            onClick={() => downloadCalendarEvent(weddingEvent)}
+            onClick={() => downloadTimelineCalendarEvent(nikahEvent)}
             className="inline-flex items-center gap-1.5 font-serif text-sm text-bronze underline decoration-gold/60 underline-offset-4 hover:text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 rounded px-2 py-1"
           >
             <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />

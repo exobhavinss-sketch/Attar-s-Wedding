@@ -12,8 +12,9 @@ interface TimeRemaining {
   seconds: string;
 }
 
-function getTimeRemaining(targetIso: string): TimeRemaining {
-  const diff = Math.max(0, new Date(targetIso).getTime() - Date.now());
+function getTimeRemaining(targetIso: string): TimeRemaining & { isPast: boolean } {
+  const rawDiff = new Date(targetIso).getTime() - Date.now();
+  const diff = Math.max(0, rawDiff);
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
   const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
   const minutes = Math.floor((diff / (1000 * 60)) % 60);
@@ -24,11 +25,12 @@ function getTimeRemaining(targetIso: string): TimeRemaining {
     hours: String(hours).padStart(2, "0"),
     minutes: String(minutes).padStart(2, "0"),
     seconds: String(seconds).padStart(2, "0"),
+    isPast: rawDiff <= 0,
   };
 }
 
 export function CountdownTimer() {
-  const [time, setTime] = useState<TimeRemaining | null>(null);
+  const [time, setTime] = useState<(TimeRemaining & { isPast: boolean }) | null>(null);
 
   useEffect(() => {
     const update = () => setTime(getTimeRemaining(WEDDING_COUPLE.mainDateIso));
@@ -86,7 +88,9 @@ export function CountdownTimer() {
         </div>
 
         <p className="mt-9 sm:mt-10 font-serif italic text-[18px] sm:text-[21px] leading-relaxed text-ink">
-          Until the Wedding, on Monday, 25 January
+          {time?.isPast
+            ? "Nikah celebrations — Friday, 25 December 2026 at 5:00 PM IST"
+            : "Until the Nikah, on Friday, 25 December 2026 at 5:00 PM"}
         </p>
       </motion.div>
     </section>
