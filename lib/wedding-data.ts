@@ -57,7 +57,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     timeLabel: "4:00 PM – 6:00 PM",
     startLocal: "20261224T160000",
     endLocal: "20261224T180000",
-    image: "/images/fn-mehendi.jpg",
+    image: "/images/muslim-engagement-celebration.jpg",
   },
   {
     id: "day1-dinner",
@@ -67,7 +67,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     timeLabel: "7:00 PM – 10:00 PM",
     startLocal: "20261224T190000",
     endLocal: "20261224T220000",
-    image: "/images/fn-sangeet.jpg",
+    image: "/images/muslim-wedding-dinner.jpg",
   },
   {
     id: "haldi",
@@ -77,7 +77,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     timeLabel: "10:00 PM – 1:00 AM (next day)",
     startLocal: "20261224T220000",
     endLocal: "20261225T010000",
-    image: "/images/fn-haldi.jpg",
+    image: "/images/muslim-haldi-celebration.jpg",
   },
   {
     id: "aqd-nikah",
@@ -88,7 +88,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     venueLabel: "Jumma Masjid",
     startLocal: "20261225T170000",
     endLocal: "20261225T180000",
-    image: "/images/fn-wedding.jpg",
+    image: "/images/muslim-nikah-ceremony.jpg",
   },
   {
     id: "dinner-reception",
@@ -99,7 +99,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     venueLabel: "Motiwala Function Hall",
     startLocal: "20261225T190000",
     endLocal: "20261225T220000",
-    image: "/images/fn-wedding.jpg",
+    image: "/images/muslim-wedding-reception.jpg",
   },
   {
     id: "dawat-e-valima",
@@ -110,7 +110,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     venueLabel: "Royal Palm",
     allDayStart: "20261226",
     allDayEnd: "20261227",
-    image: "/images/fn-reception.jpg",
+    image: "/images/muslim-walima-celebration.jpg",
   },
 ];
 
@@ -124,7 +124,7 @@ export const WEDDING_FUNCTIONS: WeddingFunction[] = [
     time: "10:00 PM – 1:00 AM",
     startIso: "2026-12-24T22:00:00+05:30",
     endIso: "2026-12-25T01:00:00+05:30",
-    image: "/images/fn-haldi.jpg",
+    image: "/images/muslim-haldi-celebration.jpg",
     dressCode: "Yellow and white, clothes you don't mind staining",
     swatches: ["#E9B949", "#98A16B", "#F3EEE1"],
   },
@@ -137,7 +137,7 @@ export const WEDDING_FUNCTIONS: WeddingFunction[] = [
     time: "4:00 PM – 6:00 PM",
     startIso: "2026-12-24T16:00:00+05:30",
     endIso: "2026-12-24T18:00:00+05:30",
-    image: "/images/fn-mehendi.jpg",
+    image: "/images/muslim-engagement-celebration.jpg",
     dressCode: "Greens and soft pinks",
     swatches: ["#3B7A57", "#E6A5B8", "#F4EFE6"],
   },
@@ -150,7 +150,7 @@ export const WEDDING_FUNCTIONS: WeddingFunction[] = [
     time: "7:00 PM – 10:00 PM",
     startIso: "2026-12-24T19:00:00+05:30",
     endIso: "2026-12-24T22:00:00+05:30",
-    image: "/images/fn-sangeet.jpg",
+    image: "/images/muslim-wedding-dinner.jpg",
     dressCode: "Jewel tones and sparkle",
     swatches: ["#6E1E4A", "#D4AF37", "#1F4E5F"],
   },
@@ -163,7 +163,7 @@ export const WEDDING_FUNCTIONS: WeddingFunction[] = [
     time: "5:00 PM – 6:00 PM (Nikah) • 7:00 PM – 10:00 PM (Dinner Reception)",
     startIso: "2026-12-25T17:00:00+05:30",
     endIso: "2026-12-25T18:00:00+05:30",
-    image: "/images/fn-wedding.jpg",
+    image: "/images/muslim-nikah-ceremony.jpg",
     dressCode: "Traditional Indian, in any colour you love",
     swatches: ["#A82433", "#E87A54", "#F2DEC0"],
     venue: {
@@ -184,7 +184,7 @@ export const WEDDING_FUNCTIONS: WeddingFunction[] = [
     startIso: "2026-12-26T00:00:00+05:30",
     endIso: "2026-12-27T00:00:00+05:30",
     allDayDate: "20261226",
-    image: "/images/fn-reception.jpg",
+    image: "/images/muslim-walima-celebration.jpg",
     dressCode: "Evening wear, sherwanis, suits, sarees and gowns",
     swatches: ["#3B5875", "#D4AF37", "#EFECE4"],
     venue: {
